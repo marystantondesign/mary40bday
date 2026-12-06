@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { upload } from "@vercel/blob/client";
+import { uploadPresigned } from "@vercel/blob/client";
 import { BLOB_ACCESS, MAX_BYTES, extFor, type Kind } from "@/lib/files";
 
 type Payload = { kind: Kind; file?: Blob; fileName?: string; text?: string };
@@ -44,7 +44,7 @@ export function useSend() {
           blobUrl = uploaded.current.url;
         } else {
           const ext = extFor(p.file.type, p.fileName);
-          const res = await upload(`incoming/${p.kind}.${ext}`, p.file, {
+          const res = await uploadPresigned(`incoming/${p.kind}-${randomId()}.${ext}`, p.file, {
             access: BLOB_ACCESS,
             handleUploadUrl: "/api/upload",
             contentType: p.file.type || undefined,
@@ -80,4 +80,11 @@ export function useSend() {
   }
 
   return { status, progress, error, send, retry };
+}
+
+/** A random lowercase id so every upload gets its own file name. */
+function randomId(): string {
+  const bytes = new Uint8Array(12);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
 }

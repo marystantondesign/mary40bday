@@ -7,7 +7,7 @@ export type Submission = {
   kind: Kind;
   /** Uploaded file (voice memo or video), already in Vercel Blob. */
   blobUrl?: string;
-  /** Typed story, or the live transcript of a voice memo. */
+  /** Typed story. */
   text?: string;
   /** Who it is from, as they typed it. */
   from?: string;
@@ -40,9 +40,6 @@ export async function saveSubmission(s: Submission): Promise<SaveResult> {
   if (!dropboxReady()) return { savedTo: "blob", name: found.blob.pathname };
 
   await saveStream(name, found.stream);
-  if (s.kind === "say" && s.text?.trim()) {
-    await saveText(`${stem}_transcript.txt`, `${header}${s.text.trim()}\n`);
-  }
   await del(s.blobUrl).catch(() => {});
   return { savedTo: "dropbox", name };
 }

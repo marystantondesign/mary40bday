@@ -144,7 +144,7 @@ export default function SayIt() {
           ) : (
             <>
               <NameField from={from} />
-              <button type="button" className="btn btn-primary" onClick={() => rec.blob && from.check() && send({ kind: "say", file: rec.blob, text: transcript, from: from.name })}>
+              <button type="button" className="btn btn-primary" onClick={() => rec.blob && from.check() && send({ kind: "say", file: rec.blob, from: from.name })}>
                 Send it
               </button>
               <button type="button" className="btn btn-ghost" onClick={startOver}>

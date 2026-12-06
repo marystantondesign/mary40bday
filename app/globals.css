@@ -7,15 +7,34 @@
   --maroon: #895159;
   --peach: #dfaea1;
 
-  /* Navy theme. To try the peach background, swap these few lines. */
-  --bg: var(--navy);
-  --text: var(--cloud);
-  --muted: var(--periwinkle);
-  --eyebrow: var(--periwinkle);
-  --headline: var(--peach);
-  --btn-bg: var(--peach);
-  --btn-text: var(--navy);
-  --outline: rgba(186, 189, 226, 0.55);
+  /* Peach theme (current). Navy and periwinkle versions are below, commented out. */
+  --bg: var(--peach);
+  --text: var(--navy);
+  --muted: var(--navy);
+  --eyebrow: var(--navy);
+  --headline: var(--maroon);
+  --btn-bg: var(--navy);
+  --btn-text: var(--cloud);
+  --outline: rgba(55, 67, 117, 0.5);
+  --fill: rgba(55, 67, 117, 0.1);
+  --accent-ink: var(--maroon);
+  --mark-bg: var(--cloud);
+  --mark-ink: var(--maroon);
+  --focus: var(--navy);
+
+  /* Navy theme:
+  --bg: var(--navy); --text: var(--cloud); --muted: var(--periwinkle); --eyebrow: var(--periwinkle);
+  --headline: var(--peach); --btn-bg: var(--peach); --btn-text: var(--navy);
+  --outline: rgba(186, 189, 226, 0.55); --fill: rgba(186, 189, 226, 0.16);
+  --accent-ink: var(--peach); --mark-bg: var(--peach); --mark-ink: var(--maroon); --focus: var(--peach);
+  */
+
+  /* Periwinkle theme:
+  --bg: var(--periwinkle); --text: var(--navy); --muted: var(--navy); --eyebrow: var(--navy);
+  --headline: var(--maroon); --btn-bg: var(--navy); --btn-text: var(--cloud);
+  --outline: rgba(55, 67, 117, 0.45); --fill: rgba(55, 67, 117, 0.1);
+  --accent-ink: var(--maroon); --mark-bg: var(--cloud); --mark-ink: var(--maroon); --focus: var(--navy);
+  */
 
   /* Light surfaces (cards, drawer) */
   --surface: var(--cloud);
@@ -63,7 +82,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--peach);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -83,7 +102,7 @@ a {
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--eyebrow);
-  margin-bottom: 12px;
+  margin-bottom: 6px;
 }
 
 h1,
@@ -103,30 +122,30 @@ h1 {
 /* ---------- Home ---------- */
 
 .hero {
-  padding: 28px 0 4px;
+  padding: 6px 0 0;
   text-align: center;
 }
 
 .hero-mark {
   display: inline-grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
-  background: var(--peach);
-  color: var(--maroon);
-  margin-bottom: 18px;
+  background: var(--mark-bg);
+  color: var(--mark-ink);
+  margin-bottom: 14px;
 }
 
 .hero h1 {
   font-family: var(--font-display), Georgia, serif;
   font-weight: 400;
   text-transform: none;
-  letter-spacing: 0.01em;
-  font-size: 48px;
-  line-height: 1.08;
+  letter-spacing: 0;
+  font-size: 36px;
+  line-height: 1.3;
   color: var(--headline);
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 }
 
 .lead {
@@ -138,12 +157,12 @@ h1 {
 .home-ideas {
   display: flex;
   justify-content: center;
-  margin: 24px 0 18px;
+  margin: 20px 0 16px;
 }
 
 .choices {
   display: grid;
-  gap: 14px;
+  gap: 12px;
 }
 
 .choice {
@@ -152,8 +171,8 @@ h1 {
   display: flex;
   align-items: center;
   gap: 18px;
-  min-height: 96px;
-  padding: 18px 20px;
+  min-height: 84px;
+  padding: 14px 20px;
   background: var(--surface);
   color: var(--surface-text);
   border-radius: var(--radius);
@@ -169,8 +188,8 @@ h1 {
   flex: none;
   display: grid;
   place-items: center;
-  width: 58px;
-  height: 58px;
+  width: 56px;
+  height: 56px;
   border-radius: 12px;
   background: var(--tile);
   color: var(--tile-ink);
@@ -211,11 +230,12 @@ h1 {
 }
 
 .home-notes {
-  margin: 24px auto 0;
-  max-width: 30ch;
+  margin: 20px auto 0;
+  max-width: 32ch;
   text-align: center;
   display: grid;
-  gap: 12px;
+  gap: 10px;
+  font-size: 16px;
 }
 
 .home-notes p {
@@ -247,11 +267,11 @@ h1 {
 }
 
 .ideas-btn[aria-expanded="true"] {
-  background: rgba(186, 189, 226, 0.16);
+  background: var(--fill);
 }
 
 .ideas-btn svg {
-  color: var(--peach);
+  color: var(--accent-ink);
 }
 
 .ideas-row {
@@ -527,7 +547,7 @@ h1 {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--peach);
+  color: var(--text);
   font-weight: 700;
   font-size: 14px;
   letter-spacing: 0.2em;
@@ -539,7 +559,7 @@ h1 {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--peach);
+  background: var(--accent-ink);
   animation: pulse 1.2s ease-in-out infinite;
 }
 
@@ -695,7 +715,7 @@ textarea.story {
 }
 
 textarea.story:focus {
-  border-color: var(--peach);
+  border-color: var(--focus);
 }
 
 textarea.story::placeholder {
@@ -808,6 +828,11 @@ textarea.story::placeholder {
   color: var(--text);
   font-weight: 700;
   margin: 0 0 4px;
+}
+
+.thanks .more-title em {
+  display: block;
+  font-style: italic;
 }
 
 @media (prefers-reduced-motion: reduce) {

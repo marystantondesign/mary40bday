@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useState } from "react";
-import { ChevronRight, HeartIcon, MicIcon, PencilIcon, VideoIcon } from "@/components/Icons";
+import { CakeIcon, ChevronRight, MicIcon, PencilIcon, VideoIcon } from "@/components/Icons";
 import { IdeasButton, IdeasDrawer } from "@/components/Ideas";
 
 const choices = [
@@ -19,7 +19,7 @@ export default function Home() {
     <main className="page">
       <header className="hero">
         <div className="hero-mark">
-          <HeartIcon size={30} />
+          <CakeIcon size={28} />
         </div>
         <span className="eyebrow">Mary turns 40</span>
         <h1>Tell Mary a story</h1>
@@ -51,7 +51,9 @@ export default function Home() {
 
       <div className="home-notes">
         <p>
-          <strong>Mary&rsquo;s preference is that you take your time.</strong> Longer entries are better than short ones.
+          <strong>Mary&rsquo;s preference is that you take your time.</strong>
+          <br />
+          Longer entries are better than short ones.
         </p>
         <p>Share in all 3 ways if you want. The more the better!</p>
       </div>

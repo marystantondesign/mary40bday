@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HeartIcon, MicIcon, PencilIcon, VideoIcon } from "./Icons";
+import { CakeIcon, MicIcon, PencilIcon, VideoIcon } from "./Icons";
 
 const WAYS = {
   say: { href: "/say", label: "Say it", Icon: MicIcon },
@@ -12,12 +12,14 @@ export default function ThankYou({ done }: { done: keyof typeof WAYS }) {
   return (
     <div className="thanks" role="status">
       <div className="hero-mark">
-        <HeartIcon size={44} />
+        <CakeIcon size={48} />
       </div>
       <h1>Thank you!</h1>
-      <p>Mary is going to love this. It means a lot that you took the time.</p>
       <div className="more">
-        <p className="more-title">Mary would love all three. Want to add another?</p>
+        <p className="more-title">
+          Mary would love all three.
+          <em>Want to add another?</em>
+        </p>
         {others.map((k, i) => {
           const { href, label, Icon } = WAYS[k];
           return (

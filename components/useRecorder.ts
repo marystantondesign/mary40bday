@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { setAudioSession } from "./audioSession";
 
 export type RecorderProblem = "denied" | "no-mic" | "unsupported" | "in-app" | "failed";
 
@@ -56,6 +57,7 @@ export function useRecorder() {
       setProblem(isInAppBrowser() ? "in-app" : "unsupported");
       return false;
     }
+    setAudioSession("play-and-record");
     let stream: MediaStream;
     try {
       stream = await navigator.mediaDevices.getUserMedia({
@@ -66,6 +68,7 @@ export function useRecorder() {
       if (name === "NotAllowedError" || name === "SecurityError") setProblem(isInAppBrowser() ? "in-app" : "denied");
       else if (name === "NotFoundError" || name === "OverconstrainedError") setProblem("no-mic");
       else setProblem("failed");
+      setAudioSession("auto");
       return false;
     }
     streamRef.current = stream;
@@ -88,9 +91,14 @@ export function useRecorder() {
       setRecording(false);
       stopTracks();
       releaseWake();
+      // Microphone is off: let the recording play out of the speaker.
+      setAudioSession("playback");
     };
     // Small timeslices so nothing is lost if the phone interrupts the recording.
-    rec.start(1000);
+    // Not on iPhones (mp4): sliced mp4 recordings can refuse to play back there.
+    const isMp4 = (rec.mimeType || mimeType || "").includes("mp4");
+    if (isMp4) rec.start();
+    else rec.start(1000);
     recRef.current = rec;
     startedAtRef.current = Date.now();
     setSeconds(0);

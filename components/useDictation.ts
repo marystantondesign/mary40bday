@@ -13,6 +13,7 @@ type Recognition = {
   lang: string;
   start: () => void;
   stop: () => void;
+  abort?: () => void;
   onresult: ((e: SpeechResultEvent) => void) | null;
   onerror: ((e: { error: string }) => void) | null;
   onend: (() => void) | null;
@@ -42,7 +43,11 @@ export function useDictation(onFinal: (phrase: string) => void, opts: { quiet?: 
     wantRef.current = false;
     setListening(false);
     setInterim("");
-    recRef.current?.stop();
+    const rec = recRef.current;
+    rec?.stop();
+    // stop() keeps the last words; a moment later abort() makes sure the microphone is let go
+    // (iPhones can hold on to it, which keeps playback quiet or silent).
+    if (rec?.abort) setTimeout(() => rec.abort?.(), 1200);
   }, []);
 
   const start = useCallback(() => {

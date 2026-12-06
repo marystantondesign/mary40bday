@@ -7,6 +7,9 @@ import { BLOB_ACCESS, MAX_BYTES, extFor, type Kind } from "@/lib/files";
 type Payload = { kind: Kind; file?: Blob; fileName?: string; text?: string; from?: string };
 export type SendStatus = "idle" | "sending" | "sent" | "error";
 
+/** Share of the bar for the upload itself; the rest is for filing it away. */
+const UPLOAD_SHARE = 0.8;
+
 function friendlyError(err: unknown, file?: Blob): string {
   if (typeof navigator !== "undefined" && !navigator.onLine) {
     return "Your connection dropped. Check your signal or Wi-Fi, then tap Try again.";
@@ -36,6 +39,7 @@ export function useSend() {
     setStatus("sending");
     setError(null);
     setProgress(0);
+    let creep: ReturnType<typeof setInterval> | undefined;
     try {
       if (p.file && p.file.size > MAX_BYTES) throw new Error("too large");
       let blobUrl: string | undefined;
@@ -49,13 +53,19 @@ export function useSend() {
             handleUploadUrl: "/api/upload",
             contentType: p.file.type || undefined,
             multipart: p.file.size > 20 * 1024 * 1024,
-            onUploadProgress: (e) => setProgress((e.loaded / Math.max(1, e.total)) * 0.92),
+            onUploadProgress: (e) => setProgress((e.loaded / Math.max(1, e.total)) * UPLOAD_SHARE),
           });
           blobUrl = res.url;
           uploaded.current = { file: p.file, url: res.url };
         }
       }
-      setProgress((v) => Math.max(v, 0.94));
+      // Filing it away (copying into Dropbox) takes a moment we can't measure,
+      // so the bar keeps easing forward instead of sitting still.
+      setProgress((v) => Math.max(v, p.file ? UPLOAD_SHARE : 0));
+      const expectSeconds = p.file ? 1.5 + p.file.size / (12 * 1024 * 1024) : 1;
+      const tick = 150;
+      const step = 1 - Math.exp(-tick / 1000 / (expectSeconds / 2.5));
+      creep = setInterval(() => setProgress((v) => v + (0.97 - v) * step), tick);
       const website = (document.querySelector('input[name="website"]') as HTMLInputElement | null)?.value ?? "";
       const r = await fetch("/api/submit", {
         method: "POST",
@@ -67,9 +77,13 @@ export function useSend() {
         throw new Error(data.error || `HTTP ${r.status}`);
       }
       uploaded.current = null;
+      clearInterval(creep);
       setProgress(1);
+      // Let the bar reach the end before the thank-you screen.
+      await new Promise((r) => setTimeout(r, 500));
       setStatus("sent");
     } catch (err) {
+      clearInterval(creep);
       setError(friendlyError(err, p.file));
       setStatus("error");
     }

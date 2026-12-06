@@ -1338,3 +1338,13 @@ textarea.story::placeholder {
   font-style: italic;
   color: var(--surface-text);
 }
+
+/* Backup: the phone's own audio player */
+.player.native {
+  display: block;
+}
+
+.player-native {
+  display: block;
+  width: 100%;
+}

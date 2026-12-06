@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { PauseIcon, PlayIcon } from "./Icons";
+import { setAudioSession } from "./audioSession";
 
 export function formatTime(s: number) {
   const t = Math.max(0, Math.floor(s));
@@ -18,6 +19,8 @@ export default function AudioPlayer({ blob, knownSeconds }: { blob: Blob; knownS
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(knownSeconds);
+  // If our play button can't get this phone to play, show the phone's own player instead.
+  const [native, setNative] = useState(false);
 
   useEffect(() => {
     const u = URL.createObjectURL(blob);
@@ -30,8 +33,16 @@ export default function AudioPlayer({ blob, knownSeconds }: { blob: Blob; knownS
   function toggle() {
     const a = audioRef.current;
     if (!a) return;
-    if (a.paused) a.play().catch(() => setPlaying(false));
-    else a.pause();
+    if (!a.paused) {
+      a.pause();
+      return;
+    }
+    setAudioSession("playback");
+    if (a.readyState === 0) a.load();
+    a.play().catch(() => {
+      setPlaying(false);
+      setNative(true);
+    });
   }
 
   function seek(e: React.ChangeEvent<HTMLInputElement>) {
@@ -40,13 +51,22 @@ export default function AudioPlayer({ blob, knownSeconds }: { blob: Blob; knownS
     a.currentTime = (Number(e.target.value) / 1000) * total;
   }
 
+  if (native && url) {
+    return (
+      <div className="player native">
+        <audio src={url} controls preload="auto" className="player-native" />
+      </div>
+    );
+  }
+
   return (
     <div className="player">
       {url && (
         <audio
           ref={audioRef}
           src={url}
-          preload="metadata"
+          preload="auto"
+          onError={() => setNative(true)}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onEnded={() => {

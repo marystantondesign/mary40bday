@@ -10,6 +10,7 @@ import { useSend } from "@/components/useSend";
 import { useLeaveWarning } from "@/components/useLeaveWarning";
 import SendError from "@/components/SendError";
 import Honeypot from "@/components/Honeypot";
+import IdeaPrompt from "@/components/IdeaPrompt";
 import NameField, { useFromName } from "@/components/NameField";
 import { useDictation } from "@/components/useDictation";
 import { MicIcon, StopIcon } from "@/components/Icons";
@@ -49,10 +50,11 @@ export default function WriteIt() {
     <main className={ideasOpen ? "page has-drawer" : "page"}>
       <BackLink />
       <div className="flow-head">
-        <h1>Write it</h1>
+        <h1>Type</h1>
         <ShapeRow />
         <p>Write as much as you like. Every little detail&nbsp;counts.</p>
       </div>
+      <IdeaPrompt />
 
       <div className="stage">
         <label htmlFor="story" className="visually-hidden">Your message for Mary</label>

@@ -3,9 +3,9 @@ import { CakeIcon, MicIcon, PencilIcon, VideoIcon } from "./Icons";
 import { Corners, ShapeRow } from "./Shapes";
 
 const WAYS = {
-  say: { href: "/say", label: "Say it", Icon: MicIcon },
-  show: { href: "/show", label: "Show it", Icon: VideoIcon },
-  write: { href: "/write", label: "Write it", Icon: PencilIcon },
+  say: { href: "/say", label: "Voice memo", Icon: MicIcon },
+  show: { href: "/show", label: "Video", Icon: VideoIcon },
+  write: { href: "/write", label: "Type", Icon: PencilIcon },
 };
 
 export default function ThankYou({ done }: { done: keyof typeof WAYS }) {

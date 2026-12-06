@@ -7,9 +7,9 @@ import { IdeasButton, IdeasDrawer } from "@/components/Ideas";
 import { Corners, ShapeRow } from "@/components/Shapes";
 
 const choices = [
-  { href: "/say", title: "Say it", sub: "Record a voice memo", Icon: MicIcon, cls: "" },
-  { href: "/show", title: "Show it", sub: "Film or pick a video", Icon: VideoIcon, cls: " choice-show" },
-  { href: "/write", title: "Write it", sub: "Type or talk", Icon: PencilIcon, cls: " choice-write" },
+  { href: "/say", title: "Voice memo", sub: "Record yourself talking", Icon: MicIcon, cls: "" },
+  { href: "/show", title: "Video", sub: "Film or pick a video", Icon: VideoIcon, cls: " choice-show" },
+  { href: "/write", title: "Type", sub: "Type it or talk it", Icon: PencilIcon, cls: " choice-write" },
 ];
 
 export default function Home() {

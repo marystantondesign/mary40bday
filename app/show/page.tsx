@@ -11,6 +11,7 @@ import { useSend } from "@/components/useSend";
 import { useLeaveWarning } from "@/components/useLeaveWarning";
 import SendError from "@/components/SendError";
 import Honeypot from "@/components/Honeypot";
+import IdeaPrompt from "@/components/IdeaPrompt";
 import NameField, { useFromName } from "@/components/NameField";
 
 function friendlySize(bytes: number) {
@@ -67,10 +68,11 @@ export default function ShowIt() {
     <main className={showIdeas ? "page has-drawer" : "page"}>
       <BackLink />
       <div className="flow-head">
-        <h1>Show it</h1>
+        <h1>Video</h1>
         <ShapeRow />
         <p>Film yourself talking to me, or pick a video you already&nbsp;have.</p>
       </div>
+      <IdeaPrompt />
 
       <input ref={cameraRef} type="file" accept="video/*" capture="user" className="visually-hidden" tabIndex={-1} onChange={onPick} />
       <input ref={libraryRef} type="file" accept="video/*" className="visually-hidden" tabIndex={-1} onChange={onPick} />

@@ -13,6 +13,7 @@ import { IdeasButton, IdeasDrawer } from "@/components/Ideas";
 import { useSend } from "@/components/useSend";
 import SendError from "@/components/SendError";
 import Honeypot from "@/components/Honeypot";
+import IdeaPrompt from "@/components/IdeaPrompt";
 import NameField, { useFromName } from "@/components/NameField";
 import { useRecorder } from "@/components/useRecorder";
 import { useDictation } from "@/components/useDictation";
@@ -68,10 +69,11 @@ export default function SayIt() {
     <main className={showIdeas ? "page has-drawer" : "page"}>
       <BackLink />
       <div className="flow-head">
-        <h1>Say it</h1>
+        <h1>Voice memo</h1>
         <ShapeRow />
         <p>Talk to me like I&rsquo;m right there with you. The longer the&nbsp;better.</p>
       </div>
+      <IdeaPrompt />
 
       <div className={`stage center-stage${showIdeas ? " compact" : ""}`}>
         {phase === "ready" && (

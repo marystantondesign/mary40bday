@@ -1,7 +1,15 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { CloseIcon, SparkIcon } from "./Icons";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { CloseIcon, MicIcon, PencilIcon, SparkIcon, VideoIcon } from "./Icons";
+
+/** The three ways to share, with the names used everywhere on the site. */
+export const WAYS = [
+  { key: "say", href: "/say", label: "Voice memo", short: "Memo", Icon: MicIcon },
+  { key: "show", href: "/show", label: "Video", short: "Video", Icon: VideoIcon },
+  { key: "write", href: "/write", label: "Type", short: "Type", Icon: PencilIcon },
+] as const;
 
 export const IDEAS = [
   "10 reasons you are an amazing human being",
@@ -39,6 +47,7 @@ export function IdeasDrawer({
   variant: "overlay" | "docked";
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const [picked, setPicked] = useState<number | null>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -71,9 +80,32 @@ export function IdeasDrawer({
         </button>
       </div>
       <div className="drawer-body">
+        <p className="drawer-tip">Tap one you like.</p>
         <ul>
-          {IDEAS.map((idea) => (
-            <li key={idea}>{idea}</li>
+          {IDEAS.map((idea, i) => (
+            <li key={idea} className={picked === i ? "picked" : undefined}>
+              <button
+                type="button"
+                className="idea-btn"
+                aria-expanded={picked === i}
+                onClick={() => setPicked((p) => (p === i ? null : i))}
+              >
+                {idea}
+              </button>
+              {picked === i && (
+                <div className="idea-ways">
+                  <p className="idea-ways-q">Love it. How do you want to share&nbsp;it?</p>
+                  <div className="idea-ways-row">
+                    {WAYS.map(({ key, href, short, Icon }) => (
+                      <Link key={key} href={`${href}?idea=${i}`} className={`way-pill way-${key}`} onClick={onClose}>
+                        <Icon size={15} />
+                        {short}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </li>
           ))}
         </ul>
         <p className="drawer-note">Take your time. The longer the&nbsp;better.</p>

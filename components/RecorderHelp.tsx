@@ -18,7 +18,7 @@ const COPY: Record<RecorderProblem, { title: string; body: string }> = {
   },
   unsupported: {
     title: "Recording isn't working here",
-    body: "Try opening the link in Safari or Chrome. You can also use Write it and tap to talk.",
+    body: "Try opening the link in Safari or Chrome. You can also choose Type and tap to talk.",
   },
   failed: {
     title: "Something went wrong",

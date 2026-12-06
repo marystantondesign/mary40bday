@@ -164,6 +164,12 @@ p {
 .corner.bl { bottom: max(16px, env(safe-area-inset-bottom)); left: 16px; }
 .corner.br { bottom: max(16px, env(safe-area-inset-bottom)); right: 16px; }
 
+/* On phones the bottom pair sat on top of the words, so only the top pair shows. */
+@media (max-width: 699px) {
+  .corner.bl,
+  .corner.br { display: none; }
+}
+
 h1 {
   font-size: 36px;
   margin: 0 0 14px;
@@ -451,7 +457,7 @@ h1 {
 
 .drawer li {
   position: relative;
-  padding: 10px 0 10px 22px;
+  padding: 0 0 0 22px;
   font-size: 18.5px;
   line-height: 1.35;
   border-bottom: 1px solid var(--surface-line);
@@ -735,7 +741,7 @@ h1 {
   display: none;
 }
 
-/* Show it and Write it with the drawer open */
+/* Video and Type screens with the drawer open */
 .has-drawer .pick {
   min-height: 76px;
   padding: 12px 18px;
@@ -1241,4 +1247,91 @@ textarea.story::placeholder {
   color: var(--red);
   font-style: italic;
   font-size: 17px;
+}
+
+/* Ideas: tap one, then pick how to share it */
+.drawer-tip {
+  margin: 0 0 6px;
+  color: var(--surface-muted);
+  font-style: italic;
+  font-size: 16px;
+}
+
+.idea-btn {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.drawer li.picked .idea-btn {
+  font-style: italic;
+}
+
+.idea-ways {
+  padding: 0 0 14px;
+}
+
+.idea-ways-q {
+  margin: 0 0 10px;
+  color: var(--red);
+  font-style: italic;
+  font-size: 17px;
+}
+
+.idea-ways-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.way-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 13px;
+  border-radius: 999px;
+  color: #fff;
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.way-pill.way-say { background: var(--red); }
+.way-pill.way-show { background: var(--yellow); color: var(--ink); }
+.way-pill.way-write { background: var(--blue); }
+
+/* The idea they picked, shown on the sharing screen */
+.idea-prompt {
+  margin: 4px 0 18px;
+  padding: 14px 16px 14px 18px;
+  border-left: 4px solid var(--red);
+  background: var(--surface);
+}
+
+.idea-prompt-label {
+  display: block;
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--surface-muted);
+}
+
+.idea-prompt p {
+  margin: 4px 0 0;
+  font-size: 19px;
+  font-style: italic;
+  color: var(--surface-text);
 }

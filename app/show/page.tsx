@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import BackLink from "@/components/BackLink";
 import ThankYou from "@/components/ThankYou";
-import { VideoIcon } from "@/components/Icons";
+import { LibraryIcon, VideoIcon } from "@/components/Icons";
 import { useFakeSend } from "@/components/useFakeSend";
 
 function friendlySize(bytes: number) {
@@ -13,11 +13,13 @@ function friendlySize(bytes: number) {
   return `${(mb / 1024).toFixed(1)} GB`;
 }
 
+// Uses the phone's own camera and photo picker (more reliable than an in-page recorder for long clips).
 export default function ShowIt() {
-  const inputRef = useRef<HTMLInputElement>(null);
+  const cameraRef = useRef<HTMLInputElement>(null);
+  const libraryRef = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [url, setUrl] = useState<string | null>(null);
-  const { status, send, reset } = useFakeSend();
+  const { status, send } = useFakeSend();
 
   useEffect(() => {
     if (!file) return;
@@ -26,20 +28,21 @@ export default function ShowIt() {
     return () => URL.revokeObjectURL(u);
   }, [file]);
 
-  function pick() {
-    inputRef.current?.click();
+  function onPick(e: React.ChangeEvent<HTMLInputElement>) {
+    const f = e.target.files?.[0];
+    if (f) setFile(f);
+    e.target.value = "";
   }
 
   function clear() {
     setFile(null);
     setUrl(null);
-    if (inputRef.current) inputRef.current.value = "";
   }
 
   if (status === "sent") {
     return (
       <main className="page">
-        <ThankYou />
+        <ThankYou done="show" />
       </main>
     );
   }
@@ -49,42 +52,52 @@ export default function ShowIt() {
       <BackLink />
       <div className="flow-head">
         <h1>Show it</h1>
-        <p>Film something new or pick a video you already have.</p>
+        <p>Film yourself talking to Mary, or pick a video you already have.</p>
       </div>
 
-      <input
-        ref={inputRef}
-        type="file"
-        accept="video/*"
-        className="visually-hidden"
-        tabIndex={-1}
-        onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-      />
+      <input ref={cameraRef} type="file" accept="video/*" capture="user" className="visually-hidden" tabIndex={-1} onChange={onPick} />
+      <input ref={libraryRef} type="file" accept="video/*" className="visually-hidden" tabIndex={-1} onChange={onPick} />
 
-      <div className={file ? "stage" : "stage center-stage"}>
-        {!file ? (
-          <>
-            <button type="button" className="big-round" onClick={pick} aria-label="Take or choose a video">
-              <VideoIcon size={68} />
+      {!file ? (
+        <div className="stage">
+          <div className="pick-grid">
+            <button type="button" className="pick" onClick={() => cameraRef.current?.click()}>
+              <span className="choice-icon" style={{ background: "var(--peach)", color: "var(--maroon)" }}>
+                <VideoIcon />
+              </span>
+              <span>
+                <span className="pick-title">Film a video now</span>
+                <span className="pick-sub">Opens your camera</span>
+              </span>
             </button>
-            <p className="stage-label">Tap to add a video</p>
-            <p className="stage-hint">You can record one now or choose from your photos.</p>
-          </>
-        ) : (
+            <button type="button" className="pick" onClick={() => libraryRef.current?.click()}>
+              <span className="choice-icon" style={{ background: "var(--periwinkle)", color: "var(--navy)" }}>
+                <LibraryIcon />
+              </span>
+              <span>
+                <span className="pick-title">Choose a video I have</span>
+                <span className="pick-sub">From your photos</span>
+              </span>
+            </button>
+          </div>
+          <p className="stage-hint">Find a quiet spot so Mary can hear you clearly. Talk as long as you like.</p>
+        </div>
+      ) : (
+        <div className="stage">
           <div className="panel">
             {url && <video className="preview-video" src={url} controls playsInline preload="metadata" />}
             <p className="meta">Video size: {friendlySize(file.size)}</p>
             <p className="meta">Longer videos may take a minute to send. Please keep this page open.</p>
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
       {file && (
         <div className="actions">
           <button type="button" className="btn btn-primary" onClick={send} disabled={status === "sending"}>
             {status === "sending" ? "Sending..." : "Send to Mary"}
           </button>
-          <button type="button" className="btn btn-ghost" onClick={pick} disabled={status === "sending"}>
+          <button type="button" className="btn btn-ghost" onClick={clear} disabled={status === "sending"}>
             Choose a different video
           </button>
         </div>

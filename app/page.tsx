@@ -1,23 +1,20 @@
+"use client";
+
 import Link from "next/link";
-import { ChevronDown, ChevronRight, HeartIcon, MicIcon, PencilIcon, VideoIcon } from "@/components/Icons";
+import { useCallback, useState } from "react";
+import { ChevronRight, HeartIcon, MicIcon, PencilIcon, VideoIcon } from "@/components/Icons";
+import { IdeasButton, IdeasDrawer } from "@/components/Ideas";
 
 const choices = [
   { href: "/say", title: "Say it", sub: "Record a voice memo", Icon: MicIcon, cls: "" },
-  { href: "/show", title: "Show it", sub: "Take or pick a video", Icon: VideoIcon, cls: " choice-show" },
+  { href: "/show", title: "Show it", sub: "Film or pick a video", Icon: VideoIcon, cls: " choice-show" },
   { href: "/write", title: "Write it", sub: "Type or talk", Icon: PencilIcon, cls: " choice-write" },
 ];
 
-const ideas = [
-  "10 reasons you are an amazing human being",
-  "My five favorite memories of us",
-  "Three times you went above and beyond to make my day",
-  "Top seven qualities I admire most in you",
-  "Five craziest things we have seen together",
-  "Reasons I would choose you for my zombie apocalypse team",
-  "A list of songs that were totally written about us",
-];
-
 export default function Home() {
+  const [ideasOpen, setIdeasOpen] = useState(false);
+  const closeIdeas = useCallback(() => setIdeasOpen(false), []);
+
   return (
     <main className="page">
       <header className="hero">
@@ -27,10 +24,13 @@ export default function Home() {
         <span className="eyebrow">Mary turns 40</span>
         <h1>Tell Mary a story</h1>
         <p className="lead">
-          A memory, a thank you, something funny, anything you would say to her at her birthday dinner. Share it
-          however feels easiest.
+          A memory, a thank you, something funny, anything you would say to her at her birthday dinner.
         </p>
       </header>
+
+      <div className="home-ideas">
+        <IdeasButton open={ideasOpen} onToggle={() => setIdeasOpen((o) => !o)} />
+      </div>
 
       <nav className="choices" aria-label="Ways to share">
         {choices.map(({ href, title, sub, Icon, cls }) => (
@@ -49,17 +49,11 @@ export default function Home() {
         ))}
       </nav>
 
-      <details className="ideas">
-        <summary>
-          Not sure what to say? <ChevronDown />
-        </summary>
-        <ul>
-          {ideas.map((idea) => (
-            <li key={idea}>{idea}</li>
-          ))}
-        </ul>
-        <p className="ideas-note">Short and simple is perfect too.</p>
-      </details>
+      <p className="home-note">
+        <strong>Do one, or better yet, all three.</strong> Take your time. The longer the better.
+      </p>
+
+      <IdeasDrawer open={ideasOpen} onClose={closeIdeas} variant="overlay" />
     </main>
   );
 }

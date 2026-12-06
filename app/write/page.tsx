@@ -7,12 +7,12 @@ import { useFakeSend } from "@/components/useFakeSend";
 
 export default function WriteIt() {
   const [text, setText] = useState("");
-  const { status, send, reset } = useFakeSend();
+  const { status, send } = useFakeSend();
 
   if (status === "sent") {
     return (
       <main className="page">
-        <ThankYou />
+        <ThankYou done="write" />
       </main>
     );
   }
@@ -22,7 +22,7 @@ export default function WriteIt() {
       <BackLink />
       <div className="flow-head">
         <h1>Write it</h1>
-        <p>A few words or a whole story. Whatever comes to mind.</p>
+        <p>Write as much as you like. Every little detail counts.</p>
       </div>
 
       <div className="stage">

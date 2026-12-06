@@ -12,5 +12,5 @@ export function useFakeSend() {
     setStatus("sent");
   }
 
-  return { status, send, reset: () => setStatus("idle") };
+  return { status, send };
 }

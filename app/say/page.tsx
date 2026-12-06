@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import BackLink from "@/components/BackLink";
 import ThankYou from "@/components/ThankYou";
 import { MicIcon, StopIcon } from "@/components/Icons";
+import { IdeasButton, IdeasDrawer } from "@/components/Ideas";
 import { useFakeSend } from "@/components/useFakeSend";
 
 type Phase = "ready" | "recording" | "done";
@@ -13,11 +14,13 @@ function formatTime(s: number) {
   return `${m}:${String(s % 60).padStart(2, "0")}`;
 }
 
-// Placeholder recorder: real MediaRecorder comes in Prompt 2.
+// Placeholder recorder: real MediaRecorder and live transcript come in Prompt 2.
 export default function SayIt() {
   const [phase, setPhase] = useState<Phase>("ready");
   const [seconds, setSeconds] = useState(0);
-  const { status, send, reset } = useFakeSend();
+  const [ideasOpen, setIdeasOpen] = useState(false);
+  const closeIdeas = useCallback(() => setIdeasOpen(false), []);
+  const { status, send } = useFakeSend();
 
   useEffect(() => {
     if (phase !== "recording") return;
@@ -33,44 +36,53 @@ export default function SayIt() {
   if (status === "sent") {
     return (
       <main className="page">
-        <ThankYou />
+        <ThankYou done="say" />
       </main>
     );
   }
 
+  const showIdeas = ideasOpen && phase !== "done";
+
   return (
-    <main className="page">
+    <main className={showIdeas ? "page has-drawer" : "page"}>
       <BackLink />
       <div className="flow-head">
         <h1>Say it</h1>
-        <p>Talk to Mary like she is right there with you. Take as long as you like.</p>
+        <p>Talk to Mary like she is right there with you. The longer the better.</p>
       </div>
 
-      <div className="stage center-stage">
+      <div className={`stage center-stage${showIdeas ? " compact" : ""}`}>
         {phase === "ready" && (
           <>
             <button type="button" className="big-round" onClick={() => setPhase("recording")} aria-label="Start recording">
               <MicIcon size={68} />
             </button>
             <p className="stage-label">Tap to record</p>
-            <p className="stage-hint">Your phone may ask to use the microphone. Tap Allow.</p>
+            <p className="stage-hint">Find a quiet spot and hold your phone close so Mary can hear you clearly.</p>
+            <p className="stage-hint small">If your phone asks to use the microphone, tap Allow.</p>
+            <IdeasButton open={ideasOpen} onToggle={() => setIdeasOpen((o) => !o)} />
           </>
         )}
 
         {phase === "recording" && (
           <>
             <span className="rec-dot">Recording</span>
-            <span className="timer" aria-live="off">{formatTime(seconds)}</span>
+            <span className="timer">{formatTime(seconds)}</span>
             <button type="button" className="big-round stop" onClick={() => setPhase("done")} aria-label="Stop recording">
               <StopIcon />
             </button>
             <p className="stage-label">Tap to stop</p>
+            <div className="transcript" aria-live="polite">
+              <span className="transcript-label">What we are hearing</span>
+              <p className="placeholder">Your words will show up here as you talk.</p>
+            </div>
+            <IdeasButton open={ideasOpen} onToggle={() => setIdeasOpen((o) => !o)} />
           </>
         )}
 
         {phase === "done" && (
           <div className="panel" style={{ width: "100%" }}>
-            <p className="stage-label" style={{ marginTop: 0 }}>Nice! Have a listen.</p>
+            <p className="stage-label" style={{ marginTop: 0 }}>Have a listen</p>
             <p className="meta">Your recording ({formatTime(seconds)}) will play here.</p>
           </div>
         )}
@@ -86,6 +98,8 @@ export default function SayIt() {
           </button>
         </div>
       )}
+
+      <IdeasDrawer open={showIdeas} onClose={closeIdeas} variant="docked" />
     </main>
   );
 }

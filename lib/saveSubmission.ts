@@ -9,6 +9,8 @@ export type Submission = {
   blobUrl?: string;
   /** Typed story, or the live transcript of a voice memo. */
   text?: string;
+  /** Who it is from, as they typed it. */
+  from?: string;
 };
 
 export type SaveResult = { savedTo: "dropbox" | "blob"; name: string };
@@ -20,12 +22,13 @@ export type SaveResult = { savedTo: "dropbox" | "blob"; name: string };
  * Without Dropbox settings, files simply stay in Vercel Blob.
  */
 export async function saveSubmission(s: Submission): Promise<SaveResult> {
-  const stem = fileStem();
+  const stem = fileStem(s.from);
+  const header = s.from ? `From: ${s.from}\n\n` : "";
 
   if (s.kind === "write") {
     const name = `${stem}.txt`;
     if (!dropboxReady()) throw new Error("Dropbox is not set up yet");
-    await saveText(name, `${(s.text ?? "").trim()}\n`);
+    await saveText(name, `${header}${(s.text ?? "").trim()}\n`);
     return { savedTo: "dropbox", name };
   }
 
@@ -38,7 +41,7 @@ export async function saveSubmission(s: Submission): Promise<SaveResult> {
 
   await saveStream(name, found.stream);
   if (s.kind === "say" && s.text?.trim()) {
-    await saveText(`${stem}_transcript.txt`, `${s.text.trim()}\n`);
+    await saveText(`${stem}_transcript.txt`, `${header}${s.text.trim()}\n`);
   }
   await del(s.blobUrl).catch(() => {});
   return { savedTo: "dropbox", name };

@@ -10,7 +10,7 @@ const KINDS: Kind[] = ["say", "show", "write"];
 const MAX_TEXT = 200_000;
 
 export async function POST(request: Request) {
-  let body: { kind?: string; blobUrl?: string; text?: string; website?: string };
+  let body: { kind?: string; blobUrl?: string; text?: string; from?: string; website?: string };
   try {
     body = await request.json();
   } catch {
@@ -29,6 +29,8 @@ export async function POST(request: Request) {
   const text = typeof body.text === "string" ? body.text.slice(0, MAX_TEXT) : undefined;
   if (kind === "write" && !text?.trim()) return NextResponse.json({ error: "Empty story" }, { status: 400 });
 
+  const from = typeof body.from === "string" ? body.from.replace(/\s+/g, " ").trim().slice(0, 80) : "";
+
   let blobUrl: string | undefined;
   if (kind !== "write") {
     try {
@@ -41,7 +43,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const saved = await saveSubmission({ kind, blobUrl, text });
+    const saved = await saveSubmission({ kind, blobUrl, text, from });
     return NextResponse.json({ ok: true, savedTo: saved.savedTo });
   } catch (err) {
     console.error("saveSubmission failed", err);

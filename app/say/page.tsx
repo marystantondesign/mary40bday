@@ -13,6 +13,7 @@ import { IdeasButton, IdeasDrawer } from "@/components/Ideas";
 import { useSend } from "@/components/useSend";
 import SendError from "@/components/SendError";
 import Honeypot from "@/components/Honeypot";
+import NameField, { useFromName } from "@/components/NameField";
 import { useRecorder } from "@/components/useRecorder";
 import { useDictation } from "@/components/useDictation";
 
@@ -21,6 +22,7 @@ export default function SayIt() {
   const [ideasOpen, setIdeasOpen] = useState(false);
   const closeIdeas = useCallback(() => setIdeasOpen(false), []);
   const { status, progress, error, send, retry } = useSend();
+  const from = useFromName();
 
   // Live transcript while recording. The recording always comes first:
   // if this phone can't do both at once, the transcript quietly steps aside.
@@ -139,7 +141,8 @@ export default function SayIt() {
             </>
           ) : (
             <>
-              <button type="button" className="btn btn-primary" onClick={() => rec.blob && send({ kind: "say", file: rec.blob, text: transcript })}>
+              <NameField from={from} />
+              <button type="button" className="btn btn-primary" onClick={() => rec.blob && from.check() && send({ kind: "say", file: rec.blob, text: transcript, from: from.name })}>
                 Send it
               </button>
               <button type="button" className="btn btn-ghost" onClick={startOver}>

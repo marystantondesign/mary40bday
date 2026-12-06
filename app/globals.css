@@ -1184,3 +1184,61 @@ textarea.story::placeholder {
     padding-top: 56px;
   }
 }
+
+/* Who's this from? (sits just above Send) */
+.name-field {
+  display: grid;
+  gap: 8px;
+}
+
+.name-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.name-label .shape-square {
+  flex: none;
+}
+
+.name-input {
+  width: 100%;
+  min-height: 58px;
+  padding: 0 18px;
+  border: 1.2px solid var(--outline);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--surface-text);
+  font-family: inherit;
+  font-size: 20px; /* 16px+ keeps iPhone from zooming in */
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.name-input::placeholder {
+  color: var(--surface-muted);
+  font-style: italic;
+}
+
+.name-input:focus {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.name-field.missing .name-input {
+  border-color: var(--red);
+  box-shadow: inset 0 0 0 1px var(--red);
+}
+
+.name-hint {
+  margin: 0;
+  color: var(--red);
+  font-style: italic;
+  font-size: 17px;
+}

@@ -11,6 +11,7 @@ import { useSend } from "@/components/useSend";
 import { useLeaveWarning } from "@/components/useLeaveWarning";
 import SendError from "@/components/SendError";
 import Honeypot from "@/components/Honeypot";
+import NameField, { useFromName } from "@/components/NameField";
 
 function friendlySize(bytes: number) {
   const mb = bytes / (1024 * 1024);
@@ -28,6 +29,7 @@ export default function ShowIt() {
   const [ideasOpen, setIdeasOpen] = useState(false);
   const closeIdeas = useCallback(() => setIdeasOpen(false), []);
   const { status, progress, error, send, retry } = useSend();
+  const from = useFromName();
   useLeaveWarning(!!file && status !== "sent");
 
   useEffect(() => {
@@ -123,7 +125,8 @@ export default function ShowIt() {
             </>
           ) : (
             <>
-              <button type="button" className="btn btn-primary" onClick={() => send({ kind: "show", file, fileName: file.name })}>
+              <NameField from={from} />
+              <button type="button" className="btn btn-primary" onClick={() => from.check() && send({ kind: "show", file, fileName: file.name, from: from.name })}>
                 Send it
               </button>
               <button type="button" className="btn btn-ghost" onClick={clear}>

@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { uploadPresigned } from "@vercel/blob/client";
 import { BLOB_ACCESS, MAX_BYTES, extFor, type Kind } from "@/lib/files";
 
-type Payload = { kind: Kind; file?: Blob; fileName?: string; text?: string };
+type Payload = { kind: Kind; file?: Blob; fileName?: string; text?: string; from?: string };
 export type SendStatus = "idle" | "sending" | "sent" | "error";
 
 function friendlyError(err: unknown, file?: Blob): string {
@@ -60,7 +60,7 @@ export function useSend() {
       const r = await fetch("/api/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kind: p.kind, blobUrl, text: p.text, website }),
+        body: JSON.stringify({ kind: p.kind, blobUrl, text: p.text, from: p.from, website }),
       });
       if (!r.ok) {
         const data = (await r.json().catch(() => ({}))) as { error?: string };

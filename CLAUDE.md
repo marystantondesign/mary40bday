@@ -6,7 +6,7 @@ A tiny mobile-first website where friends and family submit a story, memory, or 
 
 - Phone first. Most people will open this from a text message on an iPhone (Safari) or Android (Chrome). Design for a 390px wide screen first, then make sure it still looks fine on desktop.
 - Extremely simple. Warm, calm, personal. Big tap targets, plain language, minimal text, no jargon. Many users are not very tech comfortable.
-- No login, no name field, no phone number, no email. Submissions are anonymous by design, because it is only shared with people Mary knows.
+- No login, no phone number, no email. One "Who's this from?" name box sits above Send (required, remembered on the phone) so Mary knows who each story is from. The name goes into the file name.
 - Three ways to share: Say it (voice memo), Show it (video), Write it (typed text, with live speech-to-text as an option).
 - Stack: Next.js (App Router) with TypeScript, deployed on Vercel. Keep dependencies minimal.
 - Storage: files must upload directly from the phone to storage (not through a serverless function body), because videos can be large.

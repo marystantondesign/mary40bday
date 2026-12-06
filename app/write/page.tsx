@@ -10,6 +10,7 @@ import { useSend } from "@/components/useSend";
 import { useLeaveWarning } from "@/components/useLeaveWarning";
 import SendError from "@/components/SendError";
 import Honeypot from "@/components/Honeypot";
+import NameField, { useFromName } from "@/components/NameField";
 import { useDictation } from "@/components/useDictation";
 import { MicIcon, StopIcon } from "@/components/Icons";
 
@@ -22,6 +23,7 @@ export default function WriteIt() {
   const [ideasOpen, setIdeasOpen] = useState(false);
   const closeIdeas = useCallback(() => setIdeasOpen(false), []);
   const { status, progress, error, send, retry } = useSend();
+  const from = useFromName();
   useLeaveWarning(!!text.trim() && status !== "sent");
   const addPhrase = useCallback((phrase: string) => {
     if (phrase) setText((t) => join(t, phrase));
@@ -86,17 +88,20 @@ export default function WriteIt() {
         ) : status === "error" && error ? (
           <SendError message={error} onRetry={retry} />
         ) : (
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() => {
-              dictation.stop();
-              send({ kind: "write", text });
-            }}
-            disabled={!text.trim()}
-          >
-            Send it
-          </button>
+          <>
+            <NameField from={from} />
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => {
+                dictation.stop();
+                if (from.check()) send({ kind: "write", text, from: from.name });
+              }}
+              disabled={!text.trim()}
+            >
+              Send it
+            </button>
+          </>
         )}
       </div>
 

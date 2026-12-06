@@ -12,6 +12,7 @@ export const WAYS = [
 ] as const;
 
 export const IDEAS = [
+  "Tell me about a time I made you laugh until it hurt",
   "10 reasons you are an amazing human being",
   "My five favorite memories of us",
   "Three times you went above and beyond to make my day",

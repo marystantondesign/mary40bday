@@ -1,7 +1,8 @@
 /**
- * Saves files into a Dropbox folder using a long-lived refresh token.
- * Setup: DROPBOX_APP_KEY, DROPBOX_APP_SECRET, DROPBOX_REFRESH_TOKEN, and optionally
- * DROPBOX_FOLDER (defaults to "/Stories about Mary").
+ * Saves files into Dropbox using a long-lived refresh token.
+ * Setup: DROPBOX_APP_KEY, DROPBOX_APP_SECRET, DROPBOX_REFRESH_TOKEN.
+ * The app uses "App folder" access, so it can only reach Dropbox/Apps/<app name>,
+ * and files go straight into that folder. DROPBOX_FOLDER (optional) adds a subfolder.
  */
 
 const CHUNK = 8 * 1024 * 1024;
@@ -11,8 +12,8 @@ export function dropboxReady(): boolean {
 }
 
 export function dropboxPath(fileName: string): string {
-  const folder = (process.env.DROPBOX_FOLDER || "/Stories about Mary").replace(/\/+$/, "");
-  return `${folder.startsWith("/") ? folder : `/${folder}`}/${fileName}`;
+  const folder = (process.env.DROPBOX_FOLDER || "").replace(/^\/+|\/+$/g, "");
+  return folder ? `/${folder}/${fileName}` : `/${fileName}`;
 }
 
 let cached: { token: string; until: number } | null = null;

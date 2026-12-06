@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import BackLink from "@/components/BackLink";
 import ThankYou from "@/components/ThankYou";
 import { LibraryIcon, VideoIcon } from "@/components/Icons";
+import { IdeasButton, IdeasDrawer } from "@/components/Ideas";
 import { useFakeSend } from "@/components/useFakeSend";
 
 function friendlySize(bytes: number) {
@@ -19,6 +20,8 @@ export default function ShowIt() {
   const libraryRef = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [url, setUrl] = useState<string | null>(null);
+  const [ideasOpen, setIdeasOpen] = useState(false);
+  const closeIdeas = useCallback(() => setIdeasOpen(false), []);
   const { status, send } = useFakeSend();
 
   useEffect(() => {
@@ -30,7 +33,10 @@ export default function ShowIt() {
 
   function onPick(e: React.ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0];
-    if (f) setFile(f);
+    if (f) {
+      setFile(f);
+      setIdeasOpen(false);
+    }
     e.target.value = "";
   }
 
@@ -47,8 +53,10 @@ export default function ShowIt() {
     );
   }
 
+  const showIdeas = ideasOpen && !file;
+
   return (
-    <main className="page">
+    <main className={showIdeas ? "page has-drawer" : "page"}>
       <BackLink />
       <div className="flow-head">
         <h1>Show it</h1>
@@ -67,7 +75,7 @@ export default function ShowIt() {
               </span>
               <span>
                 <span className="pick-title">Film a video now</span>
-                <span className="pick-sub">Opens your camera</span>
+                <span className="pick-sub">Opens your front-facing camera</span>
               </span>
             </button>
             <button type="button" className="pick" onClick={() => libraryRef.current?.click()}>
@@ -75,12 +83,15 @@ export default function ShowIt() {
                 <LibraryIcon />
               </span>
               <span>
-                <span className="pick-title">Choose a video I have</span>
-                <span className="pick-sub">From your photos</span>
+                <span className="pick-title">Choose a video you have</span>
+                <span className="pick-sub">From your phone</span>
               </span>
             </button>
           </div>
-          <p className="stage-hint">Find a quiet spot so Mary can hear you clearly. Talk as long as you like.</p>
+          <p className="stage-hint hide-when-drawer">Find a quiet spot so Mary can hear you clearly. Talk as long as you like.</p>
+          <div className="ideas-row">
+            <IdeasButton open={ideasOpen} onToggle={() => setIdeasOpen((o) => !o)} />
+          </div>
         </div>
       ) : (
         <div className="stage">
@@ -102,6 +113,7 @@ export default function ShowIt() {
           </button>
         </div>
       )}
+      <IdeasDrawer open={showIdeas} onClose={closeIdeas} variant="docked" />
     </main>
   );
 }

@@ -1,12 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import BackLink from "@/components/BackLink";
 import ThankYou from "@/components/ThankYou";
+import { IdeasButton, IdeasDrawer } from "@/components/Ideas";
 import { useFakeSend } from "@/components/useFakeSend";
 
 export default function WriteIt() {
   const [text, setText] = useState("");
+  const [ideasOpen, setIdeasOpen] = useState(false);
+  const closeIdeas = useCallback(() => setIdeasOpen(false), []);
   const { status, send } = useFakeSend();
 
   if (status === "sent") {
@@ -18,7 +21,7 @@ export default function WriteIt() {
   }
 
   return (
-    <main className="page">
+    <main className={ideasOpen ? "page has-drawer" : "page"}>
       <BackLink />
       <div className="flow-head">
         <h1>Write it</h1>
@@ -34,13 +37,18 @@ export default function WriteIt() {
           value={text}
           onChange={(e) => setText(e.target.value)}
         />
+        <div className="ideas-row">
+          <IdeasButton open={ideasOpen} onToggle={() => setIdeasOpen((o) => !o)} />
+        </div>
       </div>
 
-      <div className="actions">
+      <div className="actions hide-when-drawer">
         <button type="button" className="btn btn-primary" onClick={send} disabled={!text.trim() || status === "sending"}>
           {status === "sending" ? "Sending..." : "Send to Mary"}
         </button>
       </div>
+
+      <IdeasDrawer open={ideasOpen} onClose={closeIdeas} variant="docked" />
     </main>
   );
 }

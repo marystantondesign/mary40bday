@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Raleway } from "next/font/google";
+import { Raleway, Shrikhand } from "next/font/google";
 import "./globals.css";
 
 const raleway = Raleway({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const shrikhand = Shrikhand({ weight: "400", subsets: ["latin"], variable: "--font-display", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Tell Mary a story",
@@ -18,7 +19,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={raleway.variable}>
+    <html lang="en" className={`${raleway.variable} ${shrikhand.variable}`}>
       <body>{children}</body>
     </html>
   );

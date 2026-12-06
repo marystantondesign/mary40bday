@@ -19,7 +19,7 @@ export function IdeasButton({ open, onToggle }: { open: boolean; onToggle: () =>
   return (
     <button type="button" className="ideas-btn" aria-expanded={open} aria-controls={DRAWER_ID} onClick={onToggle}>
       <SparkIcon />
-      Not sure what to say?
+      Give me some ideas
     </button>
   );
 }

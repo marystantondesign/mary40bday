@@ -24,7 +24,7 @@ export default function Home() {
         <span className="eyebrow">Mary turns 40</span>
         <h1>Tell Mary a story</h1>
         <p className="lead">
-          A memory, a thank you, something funny, anything you would say to her at her birthday dinner.
+          Mary is collecting stories from the people she loves. You are one of them.
         </p>
       </header>
 
@@ -49,9 +49,12 @@ export default function Home() {
         ))}
       </nav>
 
-      <p className="home-note">
-        <strong>Do one, or better yet, all three.</strong> Take your time. The longer the better.
-      </p>
+      <div className="home-notes">
+        <p>
+          <strong>Mary&rsquo;s preference is that you take your time.</strong> Longer entries are better than short ones.
+        </p>
+        <p>Share in all 3 ways if you want. The more the better!</p>
+      </div>
 
       <IdeasDrawer open={ideasOpen} onClose={closeIdeas} variant="overlay" />
     </main>

@@ -73,7 +73,10 @@ export default function SayIt() {
             </button>
             <p className="stage-label">Tap to stop</p>
             <div className="transcript" aria-live="polite">
-              <span className="transcript-label">What we are hearing</span>
+              <span className="transcript-label">
+                Transcription in progress
+                <span className="dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>
+              </span>
               <p className="placeholder">Your words will show up here as you talk.</p>
             </div>
             <IdeasButton open={ideasOpen} onToggle={() => setIdeasOpen((o) => !o)} />

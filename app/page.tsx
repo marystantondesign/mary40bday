@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { useCallback, useState } from "react";
-import { CakeIcon, ChevronRight, MicIcon, PencilIcon, VideoIcon } from "@/components/Icons";
+import { CakeIcon, MicIcon, PencilIcon, VideoIcon } from "@/components/Icons";
 import { IdeasButton, IdeasDrawer } from "@/components/Ideas";
 import { Corners, ShapeRow } from "@/components/Shapes";
 
 const choices = [
   { href: "/say", title: "Voice memo", sub: "Record yourself talking", Icon: MicIcon, cls: "" },
-  { href: "/show", title: "Video", sub: "Film or pick a video", Icon: VideoIcon, cls: " choice-show" },
-  { href: "/write", title: "Type", sub: "Type it or talk it", Icon: PencilIcon, cls: " choice-write" },
+  { href: "/show", title: "Video", sub: "Film or upload a video", Icon: VideoIcon, cls: " choice-show" },
+  { href: "/write", title: "Type", sub: "Type or talk it out", Icon: PencilIcon, cls: " choice-write" },
 ];
 
 export default function Home() {
@@ -47,9 +47,6 @@ export default function Home() {
             <span className="choice-text">
               <span className="choice-title">{title}</span>
               <span className="choice-sub">{sub}</span>
-            </span>
-            <span className="choice-arrow">
-              <ChevronRight />
             </span>
           </Link>
         ))}

@@ -197,11 +197,18 @@ h1 {
   margin: 2px 0 8px;
 }
 
-.lead {
+/* The two lines under the headline share the width of the first, one-line sentence. */
+.lead-group {
+  width: min-content;
+  max-width: 100%;
   margin: 0 auto;
+}
+
+.lead {
+  margin: 0;
   color: var(--muted);
   font-size: 16.5px;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .lead-first {
@@ -292,13 +299,26 @@ h1 {
 }
 
 .home-notes {
+  width: min-content;
+  max-width: 100%;
   margin: 18px auto 0;
-  max-width: 300px;
   text-align: center;
   display: grid;
   gap: 10px;
-  font-size: 15.5px;
-  text-wrap: balance;
+  font-size: 16.5px;
+  text-wrap: pretty;
+}
+
+.home-notes p {
+  white-space: normal;
+}
+
+.notes-first {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 20px;
+  line-height: 1.3;
+  white-space: nowrap;
 }
 
 .home-notes p {
@@ -849,12 +869,6 @@ textarea.story::placeholder {
   border-color: var(--red);
 }
 
-.dictation-live {
-  margin: -6px 0 0;
-  font-style: italic;
-  color: var(--ink-muted);
-}
-
 .dictation-problem {
   margin: 0;
   font-size: 16.5px;
@@ -864,9 +878,170 @@ textarea.story::placeholder {
 }
 
 .has-drawer .talk-btn,
-.has-drawer .dictation-live,
 .has-drawer .dictation-problem {
   display: none;
+}
+
+/* ---------- Progress, player, notices ---------- */
+
+.progress {
+  display: grid;
+  gap: 8px;
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.progress-pct {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.progress-track {
+  height: 12px;
+  background: var(--paper);
+  border: 1.2px solid var(--ink);
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--red);
+}
+
+.progress-note {
+  margin: 0;
+  font-size: 16.5px;
+  font-style: italic;
+  color: var(--muted);
+  text-align: center;
+}
+
+.panel.listen {
+  width: 100%;
+  text-align: left;
+}
+
+.panel.listen .stage-label {
+  margin: 0 0 16px;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.player-btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: var(--blue);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.player-bar {
+  --pct: 0%;
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  margin: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.player-bar::-webkit-slider-runnable-track {
+  height: 3px;
+  background: linear-gradient(to right, var(--red) var(--pct), var(--rule) var(--pct));
+}
+
+.player-bar::-moz-range-track {
+  height: 3px;
+  background: linear-gradient(to right, var(--red) var(--pct), var(--rule) var(--pct));
+}
+
+.player-bar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6.5px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.player-bar::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.player-time {
+  flex: none;
+  font-size: 17px;
+  color: var(--surface-muted);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.listen-transcript {
+  margin: 16px 0 0;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--surface-muted);
+  max-height: 22dvh;
+  overflow-y: auto;
+}
+
+.transcript .interim {
+  color: var(--ink-muted);
+  opacity: 0.75;
+}
+
+.notice {
+  width: 100%;
+  text-align: left;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-left: none;
+  padding: 14px 16px;
+}
+
+.notice p {
+  margin: 0;
+  font-size: 17px;
+}
+
+.notice-title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 18px !important;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 4px !important;
+}
+
+.notice .text-link {
+  border: none;
+  background: none;
+  padding: 10px 0 0;
+  min-height: 44px;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 .actions {
@@ -978,9 +1153,11 @@ textarea.story::placeholder {
   margin: 0 0 4px;
 }
 
-.thanks .more-title em {
-  display: block;
+.thanks .more-ask {
+  margin: 14px 0 6px;
+  font-size: 20px;
   font-style: italic;
+  color: var(--text);
 }
 
 @media (prefers-reduced-motion: reduce) {

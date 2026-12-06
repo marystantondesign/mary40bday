@@ -4,35 +4,57 @@ import { useCallback, useEffect, useState } from "react";
 import BackLink from "@/components/BackLink";
 import { ShapeRow } from "@/components/Shapes";
 import ThankYou from "@/components/ThankYou";
+import AudioPlayer, { formatTime } from "@/components/AudioPlayer";
+import ProgressBar from "@/components/ProgressBar";
+import RecorderHelp from "@/components/RecorderHelp";
 import { MicIcon, StopIcon } from "@/components/Icons";
 import { IdeasButton, IdeasDrawer } from "@/components/Ideas";
 import { useFakeSend } from "@/components/useFakeSend";
+import { useRecorder } from "@/components/useRecorder";
+import { useDictation } from "@/components/useDictation";
 
-type Phase = "ready" | "recording" | "done";
-
-function formatTime(s: number) {
-  const m = Math.floor(s / 60);
-  return `${m}:${String(s % 60).padStart(2, "0")}`;
-}
-
-// Placeholder recorder: real MediaRecorder and live transcript come in Prompt 2.
 export default function SayIt() {
-  const [phase, setPhase] = useState<Phase>("ready");
-  const [seconds, setSeconds] = useState(0);
+  const rec = useRecorder();
   const [ideasOpen, setIdeasOpen] = useState(false);
   const closeIdeas = useCallback(() => setIdeasOpen(false), []);
-  const { status, send } = useFakeSend();
+  const { status, progress, send } = useFakeSend();
 
-  useEffect(() => {
-    if (phase !== "recording") return;
-    const id = setInterval(() => setSeconds((s) => s + 1), 1000);
-    return () => clearInterval(id);
-  }, [phase]);
+  // Live transcript while recording. The recording always comes first:
+  // if this phone can't do both at once, the transcript quietly steps aside.
+  const [words, setWords] = useState<string[]>([]);
+  const addPhrase = useCallback((p: string) => p && setWords((w) => [...w, p]), []);
+  const dictation = useDictation(addPhrase, { quiet: true });
+
+  const phase = rec.recording ? "recording" : rec.blob ? "done" : "ready";
+
+  async function startRecording() {
+    setWords([]);
+    const ok = await rec.start();
+    if (ok) dictation.start();
+  }
+
+  function stopRecording() {
+    dictation.stop();
+    rec.stop();
+    setIdeasOpen(false);
+  }
 
   function startOver() {
-    setSeconds(0);
-    setPhase("ready");
+    rec.reset();
+    setWords([]);
   }
+
+  // Warn before leaving mid-recording or with a recording not yet sent.
+  const unsaved = rec.recording || (!!rec.blob && status !== "sent");
+  useEffect(() => {
+    if (!unsaved) return;
+    const warn = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [unsaved]);
 
   if (status === "sent") {
     return (
@@ -43,6 +65,7 @@ export default function SayIt() {
   }
 
   const showIdeas = ideasOpen && phase !== "done";
+  const transcript = words.join(" ");
 
   return (
     <main className={showIdeas ? "page has-drawer" : "page"}>
@@ -56,12 +79,18 @@ export default function SayIt() {
       <div className={`stage center-stage${showIdeas ? " compact" : ""}`}>
         {phase === "ready" && (
           <>
-            <button type="button" className="big-round" onClick={() => setPhase("recording")} aria-label="Start recording">
+            <button type="button" className="big-round" onClick={startRecording} aria-label="Start recording">
               <MicIcon size={68} />
             </button>
             <p className="stage-label">Tap to record</p>
-            <p className="stage-hint">Find a quiet spot and hold your phone close so I can hear you&nbsp;clearly.</p>
-            <p className="stage-hint small">If your phone asks to use the microphone, tap&nbsp;Allow.</p>
+            {rec.problem ? (
+              <RecorderHelp problem={rec.problem} />
+            ) : (
+              <>
+                <p className="stage-hint">Find a quiet spot and hold your phone close so I can hear you&nbsp;clearly.</p>
+                <p className="stage-hint small">If your phone asks to use the microphone, tap&nbsp;Allow.</p>
+              </>
+            )}
             <IdeasButton open={ideasOpen} onToggle={() => setIdeasOpen((o) => !o)} />
           </>
         )}
@@ -69,38 +98,53 @@ export default function SayIt() {
         {phase === "recording" && (
           <>
             <span className="rec-dot">Recording</span>
-            <span className="timer">{formatTime(seconds)}</span>
-            <button type="button" className="big-round stop" onClick={() => setPhase("done")} aria-label="Stop recording">
+            <span className="timer" aria-live="off">{formatTime(rec.seconds)}</span>
+            <button type="button" className="big-round stop" onClick={stopRecording} aria-label="Stop recording">
               <StopIcon />
             </button>
             <p className="stage-label">Tap to stop</p>
-            <div className="transcript" aria-live="polite">
-              <span className="transcript-label">
-                Transcription in progress
-                <span className="dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>
-              </span>
-              <p className="placeholder">Your words will show up here as you talk.</p>
-            </div>
+            {!dictation.problem && (
+              <div className="transcript" aria-live="polite">
+                <span className="transcript-label">
+                  Transcription in progress
+                  <span className="dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>
+                </span>
+                {transcript || dictation.interim ? (
+                  <p>
+                    {transcript} <span className="interim">{dictation.interim}</span>
+                  </p>
+                ) : (
+                  <p className="placeholder">Your words will show up here as you talk.</p>
+                )}
+              </div>
+            )}
             <IdeasButton open={ideasOpen} onToggle={() => setIdeasOpen((o) => !o)} />
           </>
         )}
 
-        {phase === "done" && (
-          <div className="panel" style={{ width: "100%" }}>
-            <p className="stage-label" style={{ marginTop: 0 }}>Have a listen</p>
-            <p className="meta">Your recording ({formatTime(seconds)}) will play here.</p>
+        {phase === "done" && rec.blob && (
+          <div className="panel listen">
+            <p className="stage-label">Have a listen</p>
+            <AudioPlayer blob={rec.blob} knownSeconds={rec.seconds} />
+            {transcript && <p className="listen-transcript">&ldquo;{transcript}&rdquo;</p>}
           </div>
         )}
       </div>
 
-      {phase === "done" && (
+      {phase === "done" && rec.blob && (
         <div className="actions">
-          <button type="button" className="btn btn-primary" onClick={send} disabled={status === "sending"}>
-            {status === "sending" ? "Sending..." : "Send it"}
-          </button>
-          <button type="button" className="btn btn-ghost" onClick={startOver} disabled={status === "sending"}>
-            Record again
-          </button>
+          {status === "sending" ? (
+            <ProgressBar value={progress} />
+          ) : (
+            <>
+              <button type="button" className="btn btn-primary" onClick={() => send(rec.blob?.size)}>
+                Send it
+              </button>
+              <button type="button" className="btn btn-ghost" onClick={startOver}>
+                Record again
+              </button>
+            </>
+          )}
         </div>
       )}
 

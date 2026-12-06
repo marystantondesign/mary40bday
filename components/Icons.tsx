@@ -107,3 +107,20 @@ export function CakeIcon({ size = 28 }: P) {
     </svg>
   );
 }
+
+export function PlayIcon({ size = 24 }: P) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M8 5.5v13l11-6.5z" />
+    </svg>
+  );
+}
+
+export function PauseIcon({ size = 24 }: P) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <rect x="6.5" y="5" width="4" height="14" />
+      <rect x="13.5" y="5" width="4" height="14" />
+    </svg>
+  );
+}

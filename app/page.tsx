@@ -26,10 +26,12 @@ export default function Home() {
         <span className="eyebrow">Mary turns 40</span>
         <h1>Tell me a story</h1>
         <ShapeRow />
-        <p className="lead-first">I&rsquo;m collecting stories from the people I love.</p>
-        <p className="lead">
-          Your participation is the best gift you could give me for this milestone&nbsp;birthday
-        </p>
+        <div className="lead-group">
+          <p className="lead-first">I&rsquo;m collecting stories from the people I love.</p>
+          <p className="lead">
+            Your participation is the best gift you could give me for this milestone&nbsp;birthday
+          </p>
+        </div>
       </header>
 
       <div className="home-ideas">
@@ -55,8 +57,7 @@ export default function Home() {
 
       <div className="home-notes">
         <p>
-          <strong>My preference is that you take your time.</strong>
-          <br />
+          <strong className="notes-first">My preference is that you take your time.</strong>
           Longer entries are better than short&nbsp;ones.
         </p>
         <p>

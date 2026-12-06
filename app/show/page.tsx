@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import BackLink from "@/components/BackLink";
 import { ShapeRow } from "@/components/Shapes";
 import ThankYou from "@/components/ThankYou";
+import ProgressBar from "@/components/ProgressBar";
 import { LibraryIcon, VideoIcon } from "@/components/Icons";
 import { IdeasButton, IdeasDrawer } from "@/components/Ideas";
 import { useFakeSend } from "@/components/useFakeSend";
@@ -23,7 +24,7 @@ export default function ShowIt() {
   const [url, setUrl] = useState<string | null>(null);
   const [ideasOpen, setIdeasOpen] = useState(false);
   const closeIdeas = useCallback(() => setIdeasOpen(false), []);
-  const { status, send } = useFakeSend();
+  const { status, progress, send } = useFakeSend();
 
   useEffect(() => {
     if (!file) return;
@@ -107,12 +108,18 @@ export default function ShowIt() {
 
       {file && (
         <div className="actions">
-          <button type="button" className="btn btn-primary" onClick={send} disabled={status === "sending"}>
-            {status === "sending" ? "Sending..." : "Send it"}
-          </button>
-          <button type="button" className="btn btn-ghost" onClick={clear} disabled={status === "sending"}>
-            Choose a different video
-          </button>
+          {status === "sending" ? (
+            <ProgressBar value={progress} />
+          ) : (
+            <>
+              <button type="button" className="btn btn-primary" onClick={() => send(file.size)}>
+                Send it
+              </button>
+              <button type="button" className="btn btn-ghost" onClick={clear}>
+                Choose a different video
+              </button>
+            </>
+          )}
         </div>
       )}
       <IdeasDrawer open={showIdeas} onClose={closeIdeas} variant="docked" />

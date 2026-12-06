@@ -1,23 +1,35 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import BackLink from "@/components/BackLink";
 import { ShapeRow } from "@/components/Shapes";
 import ThankYou from "@/components/ThankYou";
+import ProgressBar from "@/components/ProgressBar";
 import { IdeasButton, IdeasDrawer } from "@/components/Ideas";
 import { useFakeSend } from "@/components/useFakeSend";
 import { useDictation } from "@/components/useDictation";
 import { MicIcon, StopIcon } from "@/components/Icons";
 
+function join(a: string, b: string) {
+  return a && !/\s$/.test(a) ? `${a} ${b}` : a + b;
+}
+
 export default function WriteIt() {
   const [text, setText] = useState("");
   const [ideasOpen, setIdeasOpen] = useState(false);
   const closeIdeas = useCallback(() => setIdeasOpen(false), []);
-  const { status, send } = useFakeSend();
+  const { status, progress, send } = useFakeSend();
   const addPhrase = useCallback((phrase: string) => {
-    if (phrase) setText((t) => (t && !/\s$/.test(t) ? `${t} ${phrase}` : t + phrase));
+    if (phrase) setText((t) => join(t, phrase));
   }, []);
   const dictation = useDictation(addPhrase);
+  // While talking, the words being heard show right in the box and settle in place after each pause.
+  const shown = dictation.listening && dictation.interim ? join(text, dictation.interim) : text;
+  const boxRef = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    const box = boxRef.current;
+    if (box && dictation.listening) box.scrollTop = box.scrollHeight;
+  }, [shown, dictation.listening]);
 
   if (status === "sent") {
     return (
@@ -42,12 +54,13 @@ export default function WriteIt() {
           id="story"
           className="story"
           placeholder="Dear Mary, I still laugh about the time..."
-          value={text}
-          onChange={(e) => setText(e.target.value)}
+          value={shown}
+          onChange={(e) => {
+            if (dictation.listening) dictation.stop();
+            setText(e.target.value);
+          }}
+          ref={boxRef}
         />
-        {dictation.listening && dictation.interim && (
-          <p className="dictation-live" aria-live="polite">{dictation.interim}</p>
-        )}
         <button
           type="button"
           className={dictation.listening ? "talk-btn listening" : "talk-btn"}
@@ -64,9 +77,21 @@ export default function WriteIt() {
       </div>
 
       <div className="actions hide-when-drawer">
-        <button type="button" className="btn btn-primary" onClick={() => { dictation.stop(); send(); }} disabled={!text.trim() || status === "sending"}>
-          {status === "sending" ? "Sending..." : "Send it"}
-        </button>
+        {status === "sending" ? (
+          <ProgressBar value={progress} />
+        ) : (
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => {
+              dictation.stop();
+              send(text.length);
+            }}
+            disabled={!text.trim()}
+          >
+            Send it
+          </button>
+        )}
       </div>
 
       <IdeasDrawer open={ideasOpen} onClose={closeIdeas} variant="docked" />

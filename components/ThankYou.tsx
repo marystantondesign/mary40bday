@@ -20,9 +20,9 @@ export default function ThankYou({ done }: { done: keyof typeof WAYS }) {
       <ShapeRow />
       <div className="more">
         <p className="more-title">
-          I would love all&nbsp;three.
-          <em>Want to add another?</em>
+          I would love to have 1&nbsp;million stories from you, in 1&nbsp;million different ways. So feel free to keep&nbsp;going!
         </p>
+        <p className="more-ask">Add another?</p>
         {others.map((k, i) => {
           const { href, label, Icon } = WAYS[k];
           return (

@@ -28,7 +28,8 @@ function getRecognition(): (new () => Recognition) | null {
  * Live speech-to-text. Each finished phrase is passed to onFinal.
  * Browsers stop listening after a pause, so it restarts itself until stopped.
  */
-export function useDictation(onFinal: (phrase: string) => void) {
+export function useDictation(onFinal: (phrase: string) => void, opts: { quiet?: boolean } = {}) {
+  const quiet = !!opts.quiet;
   const [listening, setListening] = useState(false);
   const [interim, setInterim] = useState("");
   const [problem, setProblem] = useState<string | null>(null);
@@ -47,7 +48,7 @@ export function useDictation(onFinal: (phrase: string) => void) {
   const start = useCallback(() => {
     const Rec = getRecognition();
     if (!Rec) {
-      setProblem("Talking to type does not work in this browser. You can tap the microphone on your keyboard instead.");
+      setProblem(quiet ? "unsupported" : "Talking to type does not work in this browser. You can tap the microphone on your keyboard instead.");
       return;
     }
     setProblem(null);
@@ -65,6 +66,12 @@ export function useDictation(onFinal: (phrase: string) => void) {
       setInterim(live);
     };
     rec.onerror = (e) => {
+      if (quiet && e.error !== "no-speech" && e.error !== "aborted") {
+        wantRef.current = false;
+        setListening(false);
+        setProblem(e.error);
+        return;
+      }
       if (e.error === "not-allowed" || e.error === "service-not-allowed") {
         wantRef.current = false;
         setListening(false);
@@ -92,7 +99,7 @@ export function useDictation(onFinal: (phrase: string) => void) {
     } catch {
       wantRef.current = false;
     }
-  }, []);
+  }, [quiet]);
 
   useEffect(() => () => {
     wantRef.current = false;

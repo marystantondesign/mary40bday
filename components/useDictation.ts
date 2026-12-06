@@ -1,0 +1,103 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+
+/* Minimal typing for the Web Speech API, which TypeScript does not ship. */
+type SpeechResultEvent = {
+  resultIndex: number;
+  results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }>;
+};
+type Recognition = {
+  continuous: boolean;
+  interimResults: boolean;
+  lang: string;
+  start: () => void;
+  stop: () => void;
+  onresult: ((e: SpeechResultEvent) => void) | null;
+  onerror: ((e: { error: string }) => void) | null;
+  onend: (() => void) | null;
+};
+
+function getRecognition(): (new () => Recognition) | null {
+  if (typeof window === "undefined") return null;
+  const w = window as unknown as { SpeechRecognition?: new () => Recognition; webkitSpeechRecognition?: new () => Recognition };
+  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
+}
+
+/**
+ * Live speech-to-text. Each finished phrase is passed to onFinal.
+ * Browsers stop listening after a pause, so it restarts itself until stopped.
+ */
+export function useDictation(onFinal: (phrase: string) => void) {
+  const [listening, setListening] = useState(false);
+  const [interim, setInterim] = useState("");
+  const [problem, setProblem] = useState<string | null>(null);
+  const recRef = useRef<Recognition | null>(null);
+  const wantRef = useRef(false);
+  const onFinalRef = useRef(onFinal);
+  onFinalRef.current = onFinal;
+
+  const stop = useCallback(() => {
+    wantRef.current = false;
+    setListening(false);
+    setInterim("");
+    recRef.current?.stop();
+  }, []);
+
+  const start = useCallback(() => {
+    const Rec = getRecognition();
+    if (!Rec) {
+      setProblem("Talking to type does not work in this browser. You can tap the microphone on your keyboard instead.");
+      return;
+    }
+    setProblem(null);
+    const rec = new Rec();
+    rec.continuous = true;
+    rec.interimResults = true;
+    rec.lang = navigator.language || "en-US";
+    rec.onresult = (e) => {
+      let live = "";
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const r = e.results[i];
+        if (r.isFinal) onFinalRef.current(r[0].transcript.trim());
+        else live += r[0].transcript;
+      }
+      setInterim(live);
+    };
+    rec.onerror = (e) => {
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+        wantRef.current = false;
+        setListening(false);
+        setProblem("Your phone did not allow the microphone. You can tap the microphone on your keyboard instead.");
+      }
+    };
+    rec.onend = () => {
+      setInterim("");
+      if (wantRef.current) {
+        try {
+          rec.start();
+        } catch {
+          wantRef.current = false;
+          setListening(false);
+        }
+      } else {
+        setListening(false);
+      }
+    };
+    recRef.current = rec;
+    wantRef.current = true;
+    try {
+      rec.start();
+      setListening(true);
+    } catch {
+      wantRef.current = false;
+    }
+  }, []);
+
+  useEffect(() => () => {
+    wantRef.current = false;
+    recRef.current?.stop();
+  }, []);
+
+  return { listening, interim, problem, start, stop };
+}

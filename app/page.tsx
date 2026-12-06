@@ -24,14 +24,10 @@ export default function Home() {
           <CakeIcon size={28} />
         </div>
         <span className="eyebrow">Mary turns 40</span>
-        <h1>
-          Tell me
-          <br />a story
-        </h1>
+        <h1>Tell me a story</h1>
         <ShapeRow />
+        <p className="lead-first">I&rsquo;m collecting stories from the people I love.</p>
         <p className="lead">
-          <i className="lead-first">I&rsquo;m collecting stories from the people I love.</i>
-          <br />
           Your participation is the best gift you could give me for this milestone&nbsp;birthday
         </p>
       </header>

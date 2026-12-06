@@ -6,7 +6,10 @@ import { ShapeRow } from "@/components/Shapes";
 import ThankYou from "@/components/ThankYou";
 import ProgressBar from "@/components/ProgressBar";
 import { IdeasButton, IdeasDrawer } from "@/components/Ideas";
-import { useFakeSend } from "@/components/useFakeSend";
+import { useSend } from "@/components/useSend";
+import { useLeaveWarning } from "@/components/useLeaveWarning";
+import SendError from "@/components/SendError";
+import Honeypot from "@/components/Honeypot";
 import { useDictation } from "@/components/useDictation";
 import { MicIcon, StopIcon } from "@/components/Icons";
 
@@ -18,7 +21,8 @@ export default function WriteIt() {
   const [text, setText] = useState("");
   const [ideasOpen, setIdeasOpen] = useState(false);
   const closeIdeas = useCallback(() => setIdeasOpen(false), []);
-  const { status, progress, send } = useFakeSend();
+  const { status, progress, error, send, retry } = useSend();
+  useLeaveWarning(!!text.trim() && status !== "sent");
   const addPhrase = useCallback((phrase: string) => {
     if (phrase) setText((t) => join(t, phrase));
   }, []);
@@ -79,13 +83,15 @@ export default function WriteIt() {
       <div className="actions hide-when-drawer">
         {status === "sending" ? (
           <ProgressBar value={progress} />
+        ) : status === "error" && error ? (
+          <SendError message={error} onRetry={retry} />
         ) : (
           <button
             type="button"
             className="btn btn-primary"
             onClick={() => {
               dictation.stop();
-              send(text.length);
+              send({ kind: "write", text });
             }}
             disabled={!text.trim()}
           >
@@ -94,6 +100,7 @@ export default function WriteIt() {
         )}
       </div>
 
+      <Honeypot />
       <IdeasDrawer open={ideasOpen} onClose={closeIdeas} variant="docked" />
     </main>
   );

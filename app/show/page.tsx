@@ -7,7 +7,10 @@ import ThankYou from "@/components/ThankYou";
 import ProgressBar from "@/components/ProgressBar";
 import { LibraryIcon, VideoIcon } from "@/components/Icons";
 import { IdeasButton, IdeasDrawer } from "@/components/Ideas";
-import { useFakeSend } from "@/components/useFakeSend";
+import { useSend } from "@/components/useSend";
+import { useLeaveWarning } from "@/components/useLeaveWarning";
+import SendError from "@/components/SendError";
+import Honeypot from "@/components/Honeypot";
 
 function friendlySize(bytes: number) {
   const mb = bytes / (1024 * 1024);
@@ -24,7 +27,8 @@ export default function ShowIt() {
   const [url, setUrl] = useState<string | null>(null);
   const [ideasOpen, setIdeasOpen] = useState(false);
   const closeIdeas = useCallback(() => setIdeasOpen(false), []);
-  const { status, progress, send } = useFakeSend();
+  const { status, progress, error, send, retry } = useSend();
+  useLeaveWarning(!!file && status !== "sent");
 
   useEffect(() => {
     if (!file) return;
@@ -110,9 +114,16 @@ export default function ShowIt() {
         <div className="actions">
           {status === "sending" ? (
             <ProgressBar value={progress} />
+          ) : status === "error" && error ? (
+            <>
+              <SendError message={error} onRetry={retry} />
+              <button type="button" className="btn btn-ghost" onClick={clear}>
+                Choose a different video
+              </button>
+            </>
           ) : (
             <>
-              <button type="button" className="btn btn-primary" onClick={() => send(file.size)}>
+              <button type="button" className="btn btn-primary" onClick={() => send({ kind: "show", file, fileName: file.name })}>
                 Send it
               </button>
               <button type="button" className="btn btn-ghost" onClick={clear}>
@@ -122,6 +133,7 @@ export default function ShowIt() {
           )}
         </div>
       )}
+      <Honeypot />
       <IdeasDrawer open={showIdeas} onClose={closeIdeas} variant="docked" />
     </main>
   );

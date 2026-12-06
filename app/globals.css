@@ -1044,6 +1044,16 @@ textarea.story::placeholder {
   cursor: pointer;
 }
 
+.send-error {
+  display: grid;
+  gap: 10px;
+  text-align: center;
+}
+
+.send-error p {
+  margin: 0;
+}
+
 .actions {
   display: grid;
   gap: 12px;

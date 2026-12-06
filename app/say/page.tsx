@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
+import { useLeaveWarning } from "@/components/useLeaveWarning";
 import BackLink from "@/components/BackLink";
 import { ShapeRow } from "@/components/Shapes";
 import ThankYou from "@/components/ThankYou";
@@ -9,7 +10,9 @@ import ProgressBar from "@/components/ProgressBar";
 import RecorderHelp from "@/components/RecorderHelp";
 import { MicIcon, StopIcon } from "@/components/Icons";
 import { IdeasButton, IdeasDrawer } from "@/components/Ideas";
-import { useFakeSend } from "@/components/useFakeSend";
+import { useSend } from "@/components/useSend";
+import SendError from "@/components/SendError";
+import Honeypot from "@/components/Honeypot";
 import { useRecorder } from "@/components/useRecorder";
 import { useDictation } from "@/components/useDictation";
 
@@ -17,7 +20,7 @@ export default function SayIt() {
   const rec = useRecorder();
   const [ideasOpen, setIdeasOpen] = useState(false);
   const closeIdeas = useCallback(() => setIdeasOpen(false), []);
-  const { status, progress, send } = useFakeSend();
+  const { status, progress, error, send, retry } = useSend();
 
   // Live transcript while recording. The recording always comes first:
   // if this phone can't do both at once, the transcript quietly steps aside.
@@ -46,15 +49,7 @@ export default function SayIt() {
 
   // Warn before leaving mid-recording or with a recording not yet sent.
   const unsaved = rec.recording || (!!rec.blob && status !== "sent");
-  useEffect(() => {
-    if (!unsaved) return;
-    const warn = (e: BeforeUnloadEvent) => {
-      e.preventDefault();
-      e.returnValue = "";
-    };
-    window.addEventListener("beforeunload", warn);
-    return () => window.removeEventListener("beforeunload", warn);
-  }, [unsaved]);
+  useLeaveWarning(unsaved);
 
   if (status === "sent") {
     return (
@@ -135,9 +130,16 @@ export default function SayIt() {
         <div className="actions">
           {status === "sending" ? (
             <ProgressBar value={progress} />
+          ) : status === "error" && error ? (
+            <>
+              <SendError message={error} onRetry={retry} />
+              <button type="button" className="btn btn-ghost" onClick={startOver}>
+                Record again
+              </button>
+            </>
           ) : (
             <>
-              <button type="button" className="btn btn-primary" onClick={() => send(rec.blob?.size)}>
+              <button type="button" className="btn btn-primary" onClick={() => rec.blob && send({ kind: "say", file: rec.blob, text: transcript })}>
                 Send it
               </button>
               <button type="button" className="btn btn-ghost" onClick={startOver}>
@@ -148,6 +150,7 @@ export default function SayIt() {
         </div>
       )}
 
+      <Honeypot />
       <IdeasDrawer open={showIdeas} onClose={closeIdeas} variant="docked" />
     </main>
   );

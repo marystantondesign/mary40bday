@@ -2,9 +2,9 @@ import Link from "next/link";
 import { ChevronDown, ChevronRight, HeartIcon, MicIcon, PencilIcon, VideoIcon } from "@/components/Icons";
 
 const choices = [
-  { href: "/say", title: "Say it", sub: "Record a voice memo", Icon: MicIcon },
-  { href: "/show", title: "Show it", sub: "Take or pick a video", Icon: VideoIcon },
-  { href: "/write", title: "Write it", sub: "Type or talk", Icon: PencilIcon },
+  { href: "/say", title: "Say it", sub: "Record a voice memo", Icon: MicIcon, cls: "" },
+  { href: "/show", title: "Show it", sub: "Take or pick a video", Icon: VideoIcon, cls: " choice-show" },
+  { href: "/write", title: "Write it", sub: "Type or talk", Icon: PencilIcon, cls: " choice-write" },
 ];
 
 const ideas = [
@@ -24,6 +24,7 @@ export default function Home() {
         <div className="hero-mark">
           <HeartIcon size={30} />
         </div>
+        <span className="eyebrow">Mary turns 40</span>
         <h1>Tell Mary a story</h1>
         <p className="lead">
           A memory, a thank you, something funny, anything you would say to her at her birthday dinner. Share it
@@ -32,8 +33,8 @@ export default function Home() {
       </header>
 
       <nav className="choices" aria-label="Ways to share">
-        {choices.map(({ href, title, sub, Icon }) => (
-          <Link key={href} href={href} className="choice">
+        {choices.map(({ href, title, sub, Icon, cls }) => (
+          <Link key={href} href={href} className={`choice${cls}`}>
             <span className="choice-icon">
               <Icon />
             </span>

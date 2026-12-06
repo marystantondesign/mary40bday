@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import BackLink from "@/components/BackLink";
+import { ShapeRow } from "@/components/Shapes";
 import ThankYou from "@/components/ThankYou";
 import { MicIcon, StopIcon } from "@/components/Icons";
 import { IdeasButton, IdeasDrawer } from "@/components/Ideas";
@@ -48,7 +49,8 @@ export default function SayIt() {
       <BackLink />
       <div className="flow-head">
         <h1>Say it</h1>
-        <p>Talk to Mary like she is right there with you. The longer the better.</p>
+        <ShapeRow />
+        <p>Talk to me like I&rsquo;m right there with you. The longer the&nbsp;better.</p>
       </div>
 
       <div className={`stage center-stage${showIdeas ? " compact" : ""}`}>
@@ -58,8 +60,8 @@ export default function SayIt() {
               <MicIcon size={68} />
             </button>
             <p className="stage-label">Tap to record</p>
-            <p className="stage-hint">Find a quiet spot and hold your phone close so Mary can hear you clearly.</p>
-            <p className="stage-hint small">If your phone asks to use the microphone, tap Allow.</p>
+            <p className="stage-hint">Find a quiet spot and hold your phone close so I can hear you&nbsp;clearly.</p>
+            <p className="stage-hint small">If your phone asks to use the microphone, tap&nbsp;Allow.</p>
             <IdeasButton open={ideasOpen} onToggle={() => setIdeasOpen((o) => !o)} />
           </>
         )}
@@ -94,7 +96,7 @@ export default function SayIt() {
       {phase === "done" && (
         <div className="actions">
           <button type="button" className="btn btn-primary" onClick={send} disabled={status === "sending"}>
-            {status === "sending" ? "Sending..." : "Send to Mary"}
+            {status === "sending" ? "Sending..." : "Send it"}
           </button>
           <button type="button" className="btn btn-ghost" onClick={startOver} disabled={status === "sending"}>
             Record again

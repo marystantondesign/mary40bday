@@ -76,7 +76,7 @@ export function IdeasDrawer({
             <li key={idea}>{idea}</li>
           ))}
         </ul>
-        <p className="drawer-note">Take your time. The longer the better.</p>
+        <p className="drawer-note">Take your time. The longer the&nbsp;better.</p>
       </div>
     </section>
   );

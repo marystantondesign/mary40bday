@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useState } from "react";
 import { CakeIcon, ChevronRight, MicIcon, PencilIcon, VideoIcon } from "@/components/Icons";
 import { IdeasButton, IdeasDrawer } from "@/components/Ideas";
+import { Corners, ShapeRow } from "@/components/Shapes";
 
 const choices = [
   { href: "/say", title: "Say it", sub: "Record a voice memo", Icon: MicIcon, cls: "" },
@@ -16,15 +17,22 @@ export default function Home() {
   const closeIdeas = useCallback(() => setIdeasOpen(false), []);
 
   return (
-    <main className="page">
+    <main className="page home">
+      <Corners />
       <header className="hero">
         <div className="hero-mark">
           <CakeIcon size={28} />
         </div>
         <span className="eyebrow">Mary turns 40</span>
-        <h1>Tell Mary a story</h1>
+        <h1>
+          Tell me
+          <br />a story
+        </h1>
+        <ShapeRow />
         <p className="lead">
-          Mary is collecting stories from the people she loves. You are one of them.
+          <i className="lead-first">I&rsquo;m collecting stories from the people I love.</i>
+          <br />
+          Your participation is the best gift you could give me for this milestone&nbsp;birthday
         </p>
       </header>
 
@@ -51,11 +59,15 @@ export default function Home() {
 
       <div className="home-notes">
         <p>
-          <strong>Mary&rsquo;s preference is that you take your time.</strong>
+          <strong>My preference is that you take your time.</strong>
           <br />
-          Longer entries are better than short ones.
+          Longer entries are better than short&nbsp;ones.
         </p>
-        <p>Share in all 3 ways if you want. The more the better!</p>
+        <p>
+          Share in all 3 ways if you want.
+          <br />
+          The more the better!
+        </p>
       </div>
 
       <IdeasDrawer open={ideasOpen} onClose={closeIdeas} variant="overlay" />

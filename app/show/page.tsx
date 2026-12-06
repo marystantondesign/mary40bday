@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import BackLink from "@/components/BackLink";
+import { ShapeRow } from "@/components/Shapes";
 import ThankYou from "@/components/ThankYou";
 import { LibraryIcon, VideoIcon } from "@/components/Icons";
 import { IdeasButton, IdeasDrawer } from "@/components/Ideas";
@@ -60,7 +61,8 @@ export default function ShowIt() {
       <BackLink />
       <div className="flow-head">
         <h1>Show it</h1>
-        <p>Film yourself talking to Mary, or pick a video you already have.</p>
+        <ShapeRow />
+        <p>Film yourself talking to me, or pick a video you already&nbsp;have.</p>
       </div>
 
       <input ref={cameraRef} type="file" accept="video/*" capture="user" className="visually-hidden" tabIndex={-1} onChange={onPick} />
@@ -70,7 +72,7 @@ export default function ShowIt() {
         <div className="stage">
           <div className="pick-grid">
             <button type="button" className="pick" onClick={() => cameraRef.current?.click()}>
-              <span className="choice-icon" style={{ background: "var(--peach)", color: "var(--maroon)" }}>
+              <span className="choice-icon" style={{ background: "var(--red)", color: "#ffffff" }}>
                 <VideoIcon />
               </span>
               <span>
@@ -79,7 +81,7 @@ export default function ShowIt() {
               </span>
             </button>
             <button type="button" className="pick" onClick={() => libraryRef.current?.click()}>
-              <span className="choice-icon" style={{ background: "var(--periwinkle)", color: "var(--navy)" }}>
+              <span className="choice-icon" style={{ background: "var(--blue)", color: "#ffffff" }}>
                 <LibraryIcon />
               </span>
               <span>
@@ -88,7 +90,7 @@ export default function ShowIt() {
               </span>
             </button>
           </div>
-          <p className="stage-hint hide-when-drawer">Find a quiet spot so Mary can hear you clearly. Talk as long as you like.</p>
+          <p className="stage-hint hide-when-drawer">Find a quiet spot so I can hear you clearly. Talk as long as you&nbsp;like.</p>
           <div className="ideas-row">
             <IdeasButton open={ideasOpen} onToggle={() => setIdeasOpen((o) => !o)} />
           </div>
@@ -98,7 +100,7 @@ export default function ShowIt() {
           <div className="panel">
             {url && <video className="preview-video" src={url} controls playsInline preload="metadata" />}
             <p className="meta">Video size: {friendlySize(file.size)}</p>
-            <p className="meta">Longer videos may take a minute to send. Please keep this page open.</p>
+            <p className="meta">Longer videos may take a minute to send. Please keep this page&nbsp;open.</p>
           </div>
         </div>
       )}
@@ -106,7 +108,7 @@ export default function ShowIt() {
       {file && (
         <div className="actions">
           <button type="button" className="btn btn-primary" onClick={send} disabled={status === "sending"}>
-            {status === "sending" ? "Sending..." : "Send to Mary"}
+            {status === "sending" ? "Sending..." : "Send it"}
           </button>
           <button type="button" className="btn btn-ghost" onClick={clear} disabled={status === "sending"}>
             Choose a different video

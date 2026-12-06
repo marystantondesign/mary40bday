@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import BackLink from "@/components/BackLink";
+import { ShapeRow } from "@/components/Shapes";
 import ThankYou from "@/components/ThankYou";
 import { IdeasButton, IdeasDrawer } from "@/components/Ideas";
 import { useFakeSend } from "@/components/useFakeSend";
@@ -25,7 +26,8 @@ export default function WriteIt() {
       <BackLink />
       <div className="flow-head">
         <h1>Write it</h1>
-        <p>Write as much as you like. Every little detail counts.</p>
+        <ShapeRow />
+        <p>Write as much as you like. Every little detail&nbsp;counts.</p>
       </div>
 
       <div className="stage">
@@ -44,7 +46,7 @@ export default function WriteIt() {
 
       <div className="actions hide-when-drawer">
         <button type="button" className="btn btn-primary" onClick={send} disabled={!text.trim() || status === "sending"}>
-          {status === "sending" ? "Sending..." : "Send to Mary"}
+          {status === "sending" ? "Sending..." : "Send it"}
         </button>
       </div>
 

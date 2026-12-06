@@ -1,25 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Pacifico, Raleway } from "next/font/google";
+import { Cormorant_Garamond, EB_Garamond } from "next/font/google";
 import "./globals.css";
 
-const raleway = Raleway({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-const pacifico = Pacifico({ weight: "400", subsets: ["latin"], variable: "--font-display", display: "swap" });
+const body = EB_Garamond({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-body", display: "swap" });
+const display = Cormorant_Garamond({
+  weight: ["500", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Tell Mary a story",
-  description: "Share a memory or message for Mary's 40th birthday.",
+  title: "Tell me a story",
+  description: "Share a story for Mary's 40th birthday.",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#dfaea1",
+  themeColor: "#f3e9d2",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${raleway.variable} ${pacifico.variable}`}>
+    <html lang="en" className={`${body.variable} ${display.variable}`}>
       <body>{children}</body>
     </html>
   );

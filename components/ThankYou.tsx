@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CakeIcon, MicIcon, PencilIcon, VideoIcon } from "./Icons";
+import { Corners, ShapeRow } from "./Shapes";
 
 const WAYS = {
   say: { href: "/say", label: "Say it", Icon: MicIcon },
@@ -11,13 +12,15 @@ export default function ThankYou({ done }: { done: keyof typeof WAYS }) {
   const others = (Object.keys(WAYS) as (keyof typeof WAYS)[]).filter((k) => k !== done);
   return (
     <div className="thanks" role="status">
+      <Corners />
       <div className="hero-mark">
         <CakeIcon size={48} />
       </div>
       <h1>Thank you!</h1>
+      <ShapeRow />
       <div className="more">
         <p className="more-title">
-          Mary would love all three.
+          I would love all&nbsp;three.
           <em>Want to add another?</em>
         </p>
         {others.map((k, i) => {

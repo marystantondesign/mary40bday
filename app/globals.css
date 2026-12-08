@@ -1362,6 +1362,11 @@ textarea.story::placeholder {
   margin: 0;
   font-size: 15.5px;
   line-height: 1.38;
+  /* Every line runs the full width, edge to edge */
+  text-wrap: wrap;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 
 .home-note footer {

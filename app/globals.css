@@ -1334,9 +1334,10 @@ textarea.story::placeholder {
   to { transform: translateX(-50%); }
 }
 
+/* Sized so "Tell me a story." spans the full width of the content area */
 .home-head h1 {
   margin: 0 0 12px;
-  font-size: 54px;
+  font-size: calc((min(100vw, 480px) - 44px) / 5.75);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.015em;
@@ -1354,8 +1355,7 @@ textarea.story::placeholder {
 
 .home-note {
   margin: 22px 0 0;
-  padding: 2px 0 2px 17px;
-  border-left: 2px solid var(--red);
+  padding: 0;
 }
 
 .home-note p {

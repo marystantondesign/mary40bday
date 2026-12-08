@@ -12,14 +12,21 @@ export const WAYS = [
 ] as const;
 
 export const IDEAS = [
-  "Tell me about a time I made you laugh until it hurt",
-  "10 reasons you are an amazing human being",
-  "My five favorite memories of us",
-  "Three times you went above and beyond to make my day",
-  "Top seven qualities I admire most in you",
-  "Five craziest things we have seen together",
-  "Reasons I would choose you for my zombie apocalypse team",
-  "A list of songs that were totally written about us",
+  "When you think about laughing really, really hard with me, what memory comes to mind?",
+  "What are 10 reasons you keep me in your life?",
+  "Name the first five memories of me that come to mind.",
+  "Tell me about a time I went above and beyond to make your day, and a time you did that for me.",
+  "Name the qualities you admire most in me.",
+  "What's the wildest experience we've had together? Tell me the story in great detail.",
+  "If there was an emergency or a zombie apocalypse, what role would I immediately take on?",
+  "Name any movies, songs, or places that come to mind when you think about me or us.",
+  "Tell me about the first time you met me. What did you think?",
+  "What's a small, everyday thing I do that you love?",
+  "Tell me about a time I was there for you when you needed it.",
+  "What's something I taught you, on purpose or by accident?",
+  "What's an inside joke we share? Explain it like I've forgotten.",
+  "What do you think I'll be like at 80?",
+  "What advice would you give me for my next 40 years?",
 ];
 
 const DRAWER_ID = "ideas-drawer";

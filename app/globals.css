@@ -1230,35 +1230,39 @@ textarea.story::placeholder {
 
 /* ---------- Home ---------- */
 
-.home-mark {
-  width: 50px;
-  height: 50px;
+.home-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
   margin: 4px 0 26px;
 }
 
+.home-mark {
+  flex: none;
+  width: 46px;
+  height: 46px;
+}
+
 .home-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   font-family: var(--display);
-  font-size: 14px;
+  font-size: 19px;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
-.home-eyebrow .shape-row {
-  margin: 0;
-}
-
 .home-head h1 {
-  margin: 10px 0 8px;
+  margin: 0 0 12px;
   font-size: 54px;
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.015em;
   text-transform: none;
   white-space: nowrap;
+}
+
+.home-head .shape-row {
+  margin: 0 0 12px;
 }
 
 .home-sub {
@@ -1270,7 +1274,7 @@ textarea.story::placeholder {
 }
 
 .home-note {
-  margin: 30px 0 0;
+  margin: 28px 0 0;
   padding: 2px 0 2px 22px;
   border-left: 2px solid var(--red);
 }
@@ -1298,26 +1302,20 @@ textarea.story::placeholder {
   background: currentColor;
 }
 
+/* Idea card: one idea, three equal choices */
 .idea-card {
-  position: relative;
-  margin: 30px 0 0;
-  padding: 26px 26px 22px;
+  margin: 28px 0 0;
+  padding: 22px 20px 18px;
   background: var(--surface);
-  overflow: hidden;
+  border-top: 4px solid var(--yellow);
 }
 
-.idea-card-fold {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 0;
-  height: 0;
-  border-top: 86px solid var(--yellow);
-  border-left: 86px solid transparent;
+.idea-card.chosen {
+  border-top-color: var(--red);
 }
 
 .idea-card-label {
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   font-family: var(--display);
   font-size: 14px;
   font-weight: 700;
@@ -1327,47 +1325,89 @@ textarea.story::placeholder {
 }
 
 .idea-card-text {
-  margin: 0;
-  min-height: 3.3em;
-  padding-right: 18px;
+  margin: 0 0 18px;
+  min-height: 2.5em;
   font-family: var(--display);
-  font-size: 32px;
+  font-size: 27px;
   font-style: italic;
   font-weight: 500;
-  line-height: 1.12;
+  line-height: 1.18;
   color: var(--surface-text);
   text-wrap: pretty;
 }
 
-.idea-card-next {
+.idea-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.idea-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 66px;
+  padding: 8px 4px;
+  border: 1px solid var(--surface-line);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--surface-text);
+  font: inherit;
+  font-size: 15.5px;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.idea-action:active {
+  transform: translateY(1px);
+}
+
+.idea-action.on {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+.idea-card-next-step {
+  margin: 14px 0 0;
+  color: var(--red);
+  font-style: italic;
+  font-size: 17px;
+  text-align: center;
+}
+
+.idea-reopen {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  align-self: flex-start;
   min-height: 48px;
-  margin-top: 10px;
+  margin: 18px 0 0;
   padding: 0;
   border: 0;
   background: none;
   color: var(--red);
   font: inherit;
   font-size: 18px;
+  font-style: italic;
+  text-decoration: underline;
+  text-underline-offset: 4px;
   cursor: pointer;
 }
 
-.idea-card-next span {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1px;
-}
-
+/* Voice memo across the top; video and type side by side underneath */
 .home-ways {
   display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 12px;
-  margin: 34px 0 0;
+  margin: 30px 0 0;
 }
 
 .home-ways-label {
-  margin: 0 0 4px;
+  grid-column: 1 / -1;
+  margin: 0 0 2px;
   font-family: var(--display);
   font-size: 14px;
   font-weight: 700;
@@ -1377,10 +1417,11 @@ textarea.story::placeholder {
 
 .home-way {
   display: flex;
-  align-items: center;
-  gap: 20px;
-  min-height: 92px;
-  padding: 16px 26px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 150px;
+  padding: 18px 18px 20px;
   color: #fff;
   text-decoration: none;
   box-shadow: var(--lift);
@@ -1396,33 +1437,38 @@ textarea.story::placeholder {
   flex: none;
 }
 
-.home-way.way-say { background: var(--red); }
+.home-way.way-say {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+  min-height: 96px;
+  padding: 18px 24px;
+  background: var(--red);
+}
+
 .home-way.way-show { background: var(--yellow); color: var(--ink); }
 .home-way.way-write { background: var(--blue); }
 
 .home-way-text {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 
 .home-way-title {
   font-family: var(--display);
-  font-size: 25px;
+  font-size: 23px;
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1.12;
+}
+
+.home-way.way-say .home-way-title {
+  font-size: 26px;
 }
 
 .home-way-sub {
-  font-size: 17px;
+  font-size: 16px;
   font-style: italic;
-  opacity: 0.95;
-}
-
-.home-more {
-  margin: 22px 0 0;
-  color: var(--ink-muted);
-  font-size: 17px;
-  font-style: italic;
-  text-align: center;
+  line-height: 1.3;
 }

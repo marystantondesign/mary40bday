@@ -1360,8 +1360,8 @@ textarea.story::placeholder {
 
 .home-note p {
   margin: 0;
-  font-size: 13.5px;
-  line-height: 1.6;
+  font-size: 15.5px;
+  line-height: 1.38;
 }
 
 .home-note footer {
@@ -1369,7 +1369,7 @@ textarea.story::placeholder {
   align-items: center;
   gap: 8px;
   margin-top: 8px;
-  font-size: 14.5px;
+  font-size: 16px;
   font-style: italic;
 }
 

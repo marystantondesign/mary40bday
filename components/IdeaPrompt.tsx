@@ -1,22 +1,34 @@
 "use client";
 
 import { Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { IDEAS } from "./Ideas";
+import { CloseIcon, RefreshIcon } from "./Icons";
 
 function Prompt() {
-  const n = Number(useSearchParams().get("idea"));
+  const router = useRouter();
+  const path = usePathname();
+  const n = Number(useSearchParams().get("idea") ?? NaN);
   const idea = Number.isInteger(n) ? IDEAS[n] : undefined;
   if (!idea) return null;
+  const go = (q: string) => router.replace(q ? `${path}?${q}` : path, { scroll: false });
+
   return (
-    <div className="idea-prompt">
-      <span className="idea-prompt-label">Your idea</span>
-      <p>{idea}</p>
-    </div>
+    <section className="idea-card chosen idea-prompt" aria-labelledby="idea-prompt-label">
+      <button type="button" className="idea-close" aria-label="Remove this idea" onClick={() => go("")}>
+        <CloseIcon size={20} />
+      </button>
+      <p id="idea-prompt-label" className="idea-card-label">Your idea</p>
+      <p className="idea-card-text" aria-live="polite">{idea}</p>
+      <button type="button" className="idea-next" onClick={() => go(`idea=${(n + 1) % IDEAS.length}`)}>
+        <RefreshIcon size={19} />
+        Show Next
+      </button>
+    </section>
   );
 }
 
-/** Shows the idea someone picked from "Give me some ideas", if they picked one. */
+/** The idea they chose, carried onto the sharing screen. They can cycle to the next one or remove it. */
 export default function IdeaPrompt() {
   return (
     <Suspense fallback={null}>

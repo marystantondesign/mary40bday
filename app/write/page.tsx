@@ -1,8 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import BackLink from "@/components/BackLink";
-import { ShapeRow } from "@/components/Shapes";
+import FlowTop from "@/components/FlowTop";
 import ThankYou from "@/components/ThankYou";
 import ProgressBar from "@/components/ProgressBar";
 import { IdeasButton, IdeasDrawer } from "@/components/Ideas";
@@ -48,11 +47,10 @@ export default function WriteIt() {
 
   return (
     <main className={ideasOpen ? "page has-drawer" : "page"}>
-      <BackLink />
+      <FlowTop />
       <div className="flow-head">
-        <h1>Type</h1>
-        <ShapeRow />
-        <p>Write as much as you like. Every little detail&nbsp;counts.</p>
+        <h1>Type it out</h1>
+        <p>Write it down, or tap the mic and talk. It types for&nbsp;you.</p>
       </div>
       <IdeaPrompt />
 

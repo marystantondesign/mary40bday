@@ -1,8 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import BackLink from "@/components/BackLink";
-import { ShapeRow } from "@/components/Shapes";
+import FlowTop from "@/components/FlowTop";
 import ThankYou from "@/components/ThankYou";
 import ProgressBar from "@/components/ProgressBar";
 import { LibraryIcon, VideoIcon } from "@/components/Icons";
@@ -66,10 +65,9 @@ export default function ShowIt() {
 
   return (
     <main className={showIdeas ? "page has-drawer" : "page"}>
-      <BackLink />
+      <FlowTop />
       <div className="flow-head">
-        <h1>Video</h1>
-        <ShapeRow />
+        <h1>Film a video</h1>
         <p>Film yourself talking to me, or pick a video you already&nbsp;have.</p>
       </div>
       <IdeaPrompt />
@@ -80,26 +78,22 @@ export default function ShowIt() {
       {!file ? (
         <div className="stage">
           <div className="pick-grid">
-            <button type="button" className="pick" onClick={() => cameraRef.current?.click()}>
-              <span className="choice-icon" style={{ background: "var(--red)", color: "#ffffff" }}>
-                <VideoIcon />
-              </span>
+            <button type="button" className="pick pick-solid pick-red" onClick={() => cameraRef.current?.click()}>
+              <VideoIcon />
               <span>
                 <span className="pick-title">Film a video now</span>
-                <span className="pick-sub">Opens your front-facing camera</span>
+                <span className="pick-sub">Opens your camera.</span>
               </span>
             </button>
-            <button type="button" className="pick" onClick={() => libraryRef.current?.click()}>
-              <span className="choice-icon" style={{ background: "var(--blue)", color: "#ffffff" }}>
-                <LibraryIcon />
-              </span>
+            <button type="button" className="pick pick-solid pick-blue" onClick={() => libraryRef.current?.click()}>
+              <LibraryIcon />
               <span>
                 <span className="pick-title">Choose a video you have</span>
-                <span className="pick-sub">From your phone</span>
+                <span className="pick-sub">From your phone.</span>
               </span>
             </button>
           </div>
-          <p className="stage-hint hide-when-drawer">Find a quiet spot so I can hear you clearly. Talk as long as you&nbsp;like.</p>
+          <p className="stage-hint hide-when-drawer">Find a quiet spot so I can hear you. Talk as long as you&nbsp;like.</p>
           <div className="ideas-row">
             <IdeasButton open={ideasOpen} onToggle={() => setIdeasOpen((o) => !o)} />
           </div>

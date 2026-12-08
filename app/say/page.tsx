@@ -2,8 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { useLeaveWarning } from "@/components/useLeaveWarning";
-import BackLink from "@/components/BackLink";
-import { ShapeRow } from "@/components/Shapes";
+import FlowTop from "@/components/FlowTop";
 import ThankYou from "@/components/ThankYou";
 import AudioPlayer, { formatTime } from "@/components/AudioPlayer";
 import ProgressBar from "@/components/ProgressBar";
@@ -67,10 +66,9 @@ export default function SayIt() {
 
   return (
     <main className={showIdeas ? "page has-drawer" : "page"}>
-      <BackLink />
+      <FlowTop />
       <div className="flow-head">
         <h1>Voice memo</h1>
-        <ShapeRow />
         <p>Talk to me like I&rsquo;m right there with you. The longer the&nbsp;better.</p>
       </div>
       <IdeaPrompt />

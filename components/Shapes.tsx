@@ -42,3 +42,38 @@ export function Corners() {
     </div>
   );
 }
+
+/** Red, yellow, blue and black squares. */
+export function Mark({ className = "home-mark" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 36 36" aria-hidden="true">
+      <rect width="18" height="18" fill={RED} />
+      <rect x="18" width="18" height="18" fill={YELLOW} />
+      <rect y="18" width="18" height="18" fill={BLUE} />
+      <rect x="18" y="18" width="18" height="18" fill={INK} />
+    </svg>
+  );
+}
+
+const SET = Array.from({ length: 12 }, (_, i) => i);
+
+/** A slow ribbon of squares, triangles and dots running edge to edge. Two copies make the loop seamless. */
+export function Ticker() {
+  return (
+    <div className="ticker" aria-hidden="true">
+      <div className="ticker-track">
+        {[0, 1].map((copy) => (
+          <div className="ticker-set" key={copy}>
+            {SET.map((i) => (
+              <span key={i} className="ticker-trio">
+                <span className="shape-square" />
+                <span className="shape-triangle" />
+                <span className="shape-dot" />
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

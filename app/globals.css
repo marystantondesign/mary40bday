@@ -408,21 +408,34 @@ h1 {
   padding: 0 14px 0 6px;
   margin-left: -6px;
   text-decoration: none;
-  color: var(--muted);
-  font-family: var(--display);
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.flow-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -6px 0 14px;
+}
+
+.flow-mark {
+  flex: none;
+  width: 30px;
+  height: 30px;
 }
 
 .flow-head {
-  margin: 12px 0 22px;
+  margin: 0 0 22px;
 }
 
 .flow-head h1 {
-  font-size: 34px;
-  margin-bottom: 6px;
+  margin: 0 0 10px;
+  font-size: 46px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-transform: none;
 }
 
 .flow-head .shape-row {
@@ -432,6 +445,9 @@ h1 {
 .flow-head p {
   margin: 0;
   color: var(--muted);
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.35;
 }
 
 .has-drawer .flow-head {
@@ -706,6 +722,29 @@ h1 {
   font-size: 16.5px;
   font-style: italic;
   color: var(--surface-muted);
+}
+
+/* Big colored buttons on the video screen */
+.pick-solid {
+  gap: 18px;
+  min-height: 88px;
+  padding: 16px 22px;
+  border-radius: 0;
+  color: #fff;
+}
+.pick-solid svg { flex: none; }
+.pick-red { background: var(--red); }
+.pick-blue { background: var(--blue); }
+.pick-solid .pick-title {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.12;
+}
+.pick-solid .pick-sub {
+  margin-top: 3px;
+  font-size: 16px;
+  color: inherit;
 }
 
 textarea.story {
@@ -1193,29 +1232,36 @@ textarea.story::placeholder {
 .way-pill.way-show { background: var(--yellow); color: var(--ink); }
 .way-pill.way-write { background: var(--blue); }
 
-/* The idea they picked, shown on the sharing screen */
-.idea-prompt {
-  margin: 4px 0 18px;
-  padding: 14px 16px 14px 18px;
-  border-left: 4px solid var(--red);
-  background: var(--surface);
+/* The idea they chose, carried onto the sharing screen */
+.idea-card.idea-prompt {
+  margin: 0 0 22px;
 }
 
-.idea-prompt-label {
-  display: block;
-  font-family: var(--display);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--surface-muted);
-}
-
-.idea-prompt p {
-  margin: 4px 0 0;
-  font-size: 19px;
-  font-style: italic;
+.idea-next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--surface-line);
+  border-radius: 0;
+  background: var(--bg);
   color: var(--surface-text);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.idea-next:active {
+  transform: translateY(1px);
+}
+
+/* With an idea already on screen, the ideas drawer button is not needed */
+.page:has(.idea-prompt) .ideas-row,
+.page:has(.idea-prompt) .ideas-btn {
+  display: none;
 }
 
 /* Backup: the phone's own audio player */
@@ -1233,7 +1279,8 @@ textarea.story::placeholder {
 .home-top {
   display: flex;
   align-items: center;
-  gap: 16px;
+  justify-content: space-between;
+  gap: 12px;
   margin: 4px 0 26px;
 }
 
@@ -1244,11 +1291,41 @@ textarea.story::placeholder {
 }
 
 .home-eyebrow {
-  font-family: var(--display);
-  font-size: 19px;
+  flex: 1;
+  text-align: center;
+  font-size: 16.5px;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
+}
+
+/* Squares, triangles and dots drifting slowly across, edge to edge */
+.ticker {
+  margin: 2px -22px 22px;
+  overflow: hidden;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 60s linear infinite;
+}
+
+.ticker-set,
+.ticker-trio {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ticker-set {
+  height: 12px;
+  padding-right: 12px;
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 .home-head h1 {
@@ -1259,10 +1336,6 @@ textarea.story::placeholder {
   letter-spacing: -0.015em;
   text-transform: none;
   white-space: nowrap;
-}
-
-.home-head .shape-row {
-  margin: 0 0 12px;
 }
 
 .home-sub {
@@ -1304,10 +1377,27 @@ textarea.story::placeholder {
 
 /* Idea card: one idea, three equal choices */
 .idea-card {
-  margin: 28px 0 0;
-  padding: 22px 20px 18px;
+  position: relative;
+  margin: 24px 0 0;
+  padding: 14px 18px 16px;
   background: var(--surface);
   border-top: 4px solid var(--yellow);
+}
+
+.idea-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--surface-muted);
+  cursor: pointer;
 }
 
 .idea-card.chosen {
@@ -1315,9 +1405,10 @@ textarea.story::placeholder {
 }
 
 .idea-card-label {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
+  padding-right: 40px;
   font-family: var(--display);
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -1325,10 +1416,9 @@ textarea.story::placeholder {
 }
 
 .idea-card-text {
-  margin: 0 0 18px;
-  min-height: 2.5em;
+  margin: 0 0 14px;
   font-family: var(--display);
-  font-size: 27px;
+  font-size: 24px;
   font-style: italic;
   font-weight: 500;
   line-height: 1.18;
@@ -1338,7 +1428,7 @@ textarea.story::placeholder {
 
 .idea-actions {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
 
@@ -1347,9 +1437,9 @@ textarea.story::placeholder {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-height: 66px;
-  padding: 8px 4px;
+  gap: 4px;
+  min-height: 56px;
+  padding: 6px 4px;
   border: 1px solid var(--surface-line);
   border-radius: 0;
   background: var(--bg);
@@ -1371,10 +1461,10 @@ textarea.story::placeholder {
 }
 
 .idea-card-next-step {
-  margin: 14px 0 0;
+  margin: 12px 0 0;
   color: var(--red);
   font-style: italic;
-  font-size: 17px;
+  font-size: 16px;
   text-align: center;
 }
 
@@ -1419,9 +1509,8 @@ textarea.story::placeholder {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
-  min-height: 150px;
-  padding: 18px 18px 20px;
+  gap: 10px;
+  padding: 18px;
   color: #fff;
   text-decoration: none;
   box-shadow: var(--lift);

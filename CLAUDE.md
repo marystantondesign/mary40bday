@@ -7,7 +7,7 @@ A tiny mobile-first website where friends and family submit a story, memory, or 
 - Phone first. Most people will open this from a text message on an iPhone (Safari) or Android (Chrome). Design for a 390px wide screen first, then make sure it still looks fine on desktop.
 - Extremely simple. Warm, calm, personal. Big tap targets, plain language, minimal text, no jargon. Many users are not very tech comfortable.
 - No login, no phone number, no email. One "Who's this from?" name box sits above Send (required, remembered on the phone) so Mary knows who each story is from. The name goes into the file name.
-- Three ways to share: voice memo, video, typed text (with live speech-to-text as an option). Home shows one idea at a time ("Show me another idea"); the idea on screen is carried to whichever way they pick. Flow pages keep the "Give me some ideas" drawer with small Memo / Video / Type buttons.
+- Three ways to share: voice memo, video, typed text (with live speech-to-text as an option). Home shows one idea card (Show Next, Use this, X to hide); a chosen idea travels to the sharing screen, where it sits above everything with Show Next and an X. Without an idea, sharing screens show the "Give me some ideas" drawer. A slow shape ticker runs edge to edge under the header.
 - Stack: Next.js (App Router) with TypeScript, deployed on Vercel. Keep dependencies minimal.
 - Storage: files must upload directly from the phone to storage (not through a serverless function body), because videos can be large.
 - Never use em dashes in any user-facing copy.

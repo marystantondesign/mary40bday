@@ -4,25 +4,13 @@ import Link from "next/link";
 import { useState } from "react";
 import { CheckIcon, CloseIcon, MicIcon, PencilIcon, RefreshIcon, SparkIcon, VideoIcon } from "@/components/Icons";
 import { IDEAS } from "@/components/Ideas";
-import { ShapeRow } from "@/components/Shapes";
+import { Mark, Ticker } from "@/components/Shapes";
 
 const WAYS = [
-  { href: "/say", title: "Record a voice memo", sub: "Easiest. Just talk.", Icon: MicIcon, cls: "way-say" },
-  { href: "/show", title: "Film or upload a video", sub: "Let me see your face.", Icon: VideoIcon, cls: "way-show" },
-  { href: "/write", title: "Type it out", sub: "Or talk, and it types.", Icon: PencilIcon, cls: "way-write" },
+  { href: "/say", title: "Record a voice memo", sub: "Just talk to me.", Icon: MicIcon, cls: "way-say" },
+  { href: "/show", title: "Film a video", sub: "Let me see your face.", Icon: VideoIcon, cls: "way-show" },
+  { href: "/write", title: "Type it out", sub: "Or do voice to text.", Icon: PencilIcon, cls: "way-write" },
 ];
-
-/** Red, yellow, blue and black squares. */
-function Mark() {
-  return (
-    <svg className="home-mark" viewBox="0 0 36 36" aria-hidden="true">
-      <rect width="18" height="18" fill="#d9442b" />
-      <rect x="18" width="18" height="18" fill="#f0b23a" />
-      <rect y="18" width="18" height="18" fill="#2f7fb8" />
-      <rect x="18" y="18" width="18" height="18" fill="#1d1d1b" />
-    </svg>
-  );
-}
 
 export default function Home() {
   const [idea, setIdea] = useState(0);
@@ -36,11 +24,12 @@ export default function Home() {
       <div className="home-top">
         <Mark />
         <span className="home-eyebrow">Mary turns 40</span>
+        <Mark />
       </div>
+      <Ticker />
 
       <header className="home-head">
         <h1>Tell me a story.</h1>
-        <ShapeRow />
         <p className="home-sub">I&rsquo;m collecting stories from the people I&nbsp;love.</p>
       </header>
 
@@ -59,15 +48,22 @@ export default function Home() {
         </button>
       ) : (
         <section className={chosen ? "idea-card chosen" : "idea-card"} aria-labelledby="idea-label">
+          <button
+            type="button"
+            className="idea-close"
+            aria-label="Hide this idea"
+            onClick={() => {
+              setHidden(true);
+              setChosen(false);
+            }}
+          >
+            <CloseIcon size={20} />
+          </button>
           <p id="idea-label" className="idea-card-label">
             {chosen ? "Your idea" : "Need a starting point?"}
           </p>
           <p className="idea-card-text" aria-live="polite">{IDEAS[idea]}</p>
           <div className="idea-actions">
-            <button type="button" className="idea-action" onClick={() => { setHidden(true); setChosen(false); }}>
-              <CloseIcon size={20} />
-              <span>No thanks</span>
-            </button>
             <button
               type="button"
               className="idea-action"
@@ -77,7 +73,7 @@ export default function Home() {
               }}
             >
               <RefreshIcon size={20} />
-              <span>Another</span>
+              <span>Show Next</span>
             </button>
             <button
               type="button"

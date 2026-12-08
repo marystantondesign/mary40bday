@@ -22,7 +22,7 @@ export const IDEAS = [
   "Name any movies, songs, or places that come to mind when you think about me or us.",
   "Tell me about the first time you met me. What did you think?",
   "What's a small, everyday thing I do that you love?",
-  "Tell me about a time I was there for you when you needed it.",
+  "Tell me about a time I was there for you when you needed it. What did it feel like then, and what does it feel like now?",
   "What's something I taught you, on purpose or by accident?",
   "What's an inside joke we share? Explain it like I've forgotten.",
   "What do you think I'll be like at 80?",

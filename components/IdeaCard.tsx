@@ -17,6 +17,7 @@ export function IdeaCard({
   onToggle,
   onHide,
   className = "",
+  nextStep = true,
 }: {
   label: string;
   idea: number;
@@ -26,6 +27,8 @@ export function IdeaCard({
   onToggle: () => void;
   onHide: () => void;
   className?: string;
+  /** Show "Now pick how you want to share it." once chosen (not on the sharing screens, where they already picked). */
+  nextStep?: boolean;
 }) {
   return (
     <section className={`idea-card${chosen ? " chosen" : ""} ${className}`} aria-label={chosen ? "Your idea" : label}>
@@ -46,7 +49,7 @@ export function IdeaCard({
           <span>{chosen ? "Chosen" : "Use this"}</span>
         </button>
       </div>
-      {chosen && <p className="idea-card-next-step">Now pick how you want to share&nbsp;it.</p>}
+      {chosen && nextStep && <p className="idea-card-next-step">Now pick how you want to share&nbsp;it.</p>}
     </section>
   );
 }

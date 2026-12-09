@@ -58,7 +58,7 @@ export default function WriteIt() {
         <textarea
           id="story"
           className="story"
-          placeholder="Dear Mary, I still laugh about the time..."
+          placeholder="Start typing here, or tap “Tap to talk instead.”"
           value={shown}
           onChange={(e) => {
             if (dictation.listening) dictation.stop();

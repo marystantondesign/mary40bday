@@ -29,6 +29,7 @@ function Prompt() {
   return (
     <IdeaCard
       className="idea-prompt"
+      nextStep={false}
       label="Need a starting point?"
       idea={idea}
       chosen={chosen}

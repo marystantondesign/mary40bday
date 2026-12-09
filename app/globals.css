@@ -1793,7 +1793,13 @@ textarea.story::placeholder {
 
 /* Microphone tip under "Tap to talk instead" */
 .stage-hint.talk-hint {
-  max-width: 32ch;
-  margin: 4px auto 0;
+  max-width: none;
+  margin: 4px 0 0;
   text-align: center;
+}
+
+/* Each sentence on its own line, using the full width */
+.talk-hint span {
+  display: block;
+  text-wrap: wrap;
 }

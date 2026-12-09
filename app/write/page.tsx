@@ -80,7 +80,8 @@ export default function WriteIt() {
         ) : (
           !dictation.listening && (
             <p className="stage-hint small talk-hint">
-              If your phone asks to use the microphone, tap&nbsp;Allow. You can also tap the microphone on your&nbsp;keyboard.
+              <span>If your phone asks to use the microphone, tap&nbsp;Allow.</span>
+              <span>You can also tap the microphone on your&nbsp;keyboard.</span>
             </p>
           )
         )}

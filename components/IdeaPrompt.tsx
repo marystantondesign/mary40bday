@@ -2,11 +2,12 @@
 
 import { Suspense } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { IDEAS } from "./Ideas";
+import { IDEAS, nextIdea, useIdeaOrder } from "./Ideas";
 import { CloseIcon, RefreshIcon } from "./Icons";
 
 function Prompt() {
   const router = useRouter();
+  const { order } = useIdeaOrder();
   const path = usePathname();
   const n = Number(useSearchParams().get("idea") ?? NaN);
   const idea = Number.isInteger(n) ? IDEAS[n] : undefined;
@@ -20,7 +21,7 @@ function Prompt() {
       </button>
       <p id="idea-prompt-label" className="idea-card-label">Your idea</p>
       <p className="idea-card-text" aria-live="polite">{idea}</p>
-      <button type="button" className="idea-next" onClick={() => go(`idea=${(n + 1) % IDEAS.length}`)}>
+      <button type="button" className="idea-next" onClick={() => go(`idea=${nextIdea(order, n)}`)}>
         <RefreshIcon size={19} />
         Show Next
       </button>

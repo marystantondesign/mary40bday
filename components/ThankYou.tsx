@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { MicIcon, PencilIcon, RefreshIcon, VideoIcon } from "./Icons";
-import { IDEAS } from "./Ideas";
+import { IDEAS, useIdeaOrder } from "./Ideas";
 import { Mark } from "./Shapes";
 import Confetti from "./Confetti";
 import { markShared } from "./CalmNote";
@@ -15,12 +15,16 @@ const WAYS = [
 ];
 
 export default function ThankYou({ done: _done }: { done: "say" | "show" | "write" }) {
-  // Start on the idea after the one they just used, if they had one.
-  const [idea, setIdea] = useState(() => {
-    if (typeof window === "undefined") return 0;
+  // A fresh shuffle, leaving out the idea they just used.
+  const { order } = useIdeaOrder();
+  const [used] = useState(() => {
+    if (typeof window === "undefined") return -1;
     const n = Number(new URLSearchParams(window.location.search).get("idea"));
-    return Number.isInteger(n) && IDEAS[n] ? (n + 1) % IDEAS.length : Math.floor(Math.random() * IDEAS.length);
+    return Number.isInteger(n) && IDEAS[n] ? n : -1;
   });
+  const list = order.filter((i) => i !== used);
+  const [pos, setPos] = useState(0);
+  const idea = list[pos % list.length];
 
   useEffect(markShared, []);
 
@@ -38,7 +42,7 @@ export default function ThankYou({ done: _done }: { done: "say" | "show" | "writ
       <section className="idea-card thanks-idea" aria-labelledby="another-label">
         <p id="another-label" className="idea-card-label">Got another one?</p>
         <p className="idea-card-text" aria-live="polite">{IDEAS[idea]}</p>
-        <button type="button" className="idea-next" onClick={() => setIdea((i) => (i + 1) % IDEAS.length)}>
+        <button type="button" className="idea-next" onClick={() => setPos((n) => n + 1)}>
           <RefreshIcon size={16} />
           Show Next
         </button>

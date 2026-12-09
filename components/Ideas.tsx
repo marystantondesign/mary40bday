@@ -29,6 +29,36 @@ export const IDEAS = [
   "What advice would you give me for my next 40 years?",
 ];
 
+/** Every idea's number, in a fresh random order each time a screen opens. */
+function shuffled(): number[] {
+  const order = IDEAS.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+}
+
+/**
+ * The ideas in a random order, reshuffled on every visit. The server sends the plain
+ * order and the phone shuffles once it loads, so `ready` says when the shuffle is in.
+ */
+export function useIdeaOrder() {
+  const [order, setOrder] = useState<number[]>(() => IDEAS.map((_, i) => i));
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    setOrder(shuffled());
+    setReady(true);
+  }, []);
+  return { order, ready };
+}
+
+/** The idea that comes after `current` in this visit's shuffled order. */
+export function nextIdea(order: number[], current: number): number {
+  const at = order.indexOf(current);
+  return order[(at + 1) % order.length];
+}
+
 const DRAWER_ID = "ideas-drawer";
 
 export function IdeasButton({ open, onToggle }: { open: boolean; onToggle: () => void }) {
@@ -56,6 +86,7 @@ export function IdeasDrawer({
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const [picked, setPicked] = useState<number | null>(null);
+  const { order } = useIdeaOrder();
 
   useEffect(() => {
     if (!open) return;
@@ -90,7 +121,7 @@ export function IdeasDrawer({
       <div className="drawer-body">
         <p className="drawer-tip">Tap one you like.</p>
         <ul>
-          {IDEAS.map((idea, i) => (
+          {order.map((i) => ({ idea: IDEAS[i], i })).map(({ idea, i }) => (
             <li key={idea} className={picked === i ? "picked" : undefined}>
               <button
                 type="button"

@@ -1740,6 +1740,13 @@ textarea.story::placeholder {
 .confetti > span {
   position: absolute;
   top: -20px;
+  pointer-events: none;
+}
+
+/* Everything you can tap sits above the confetti */
+.thanks > :not(.confetti) {
+  position: relative;
+  z-index: 2;
 }
 
 .confetti-square {

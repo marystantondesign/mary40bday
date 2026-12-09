@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { CheckIcon, CloseIcon, MicIcon, PencilIcon, RefreshIcon, SparkIcon, VideoIcon } from "@/components/Icons";
-import { IDEAS } from "@/components/Ideas";
+import { IDEAS, useIdeaOrder } from "@/components/Ideas";
 import { Mark, Ticker } from "@/components/Shapes";
 import StoryCount from "@/components/StoryCount";
 
@@ -14,7 +14,10 @@ const WAYS = [
 ];
 
 export default function Home() {
-  const [idea, setIdea] = useState(0);
+  // A fresh shuffle of the ideas on every visit; `pos` walks through it.
+  const { order, ready } = useIdeaOrder();
+  const [pos, setPos] = useState(0);
+  const idea = order[pos % order.length];
   const [chosen, setChosen] = useState(false);
   const [hidden, setHidden] = useState(false);
   // Only an idea they chose travels with them to the next screen.
@@ -66,13 +69,15 @@ export default function Home() {
           <p id="idea-label" className="idea-card-label">
             {chosen ? "Your idea" : "Need a starting point?"}
           </p>
-          <p className="idea-card-text" aria-live="polite">{IDEAS[idea]}</p>
+          <p className="idea-card-text" aria-live="polite" style={ready ? undefined : { visibility: "hidden" }}>
+            {IDEAS[idea]}
+          </p>
           <div className="idea-actions">
             <button
               type="button"
               className="idea-action"
               onClick={() => {
-                setIdea((i) => (i + 1) % IDEAS.length);
+                setPos((n) => n + 1);
                 setChosen(false);
               }}
             >

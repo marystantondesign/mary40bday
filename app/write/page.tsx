@@ -10,6 +10,7 @@ import { useLeaveWarning } from "@/components/useLeaveWarning";
 import SendError from "@/components/SendError";
 import Honeypot from "@/components/Honeypot";
 import IdeaPrompt from "@/components/IdeaPrompt";
+import CalmNote from "@/components/CalmNote";
 import NameField, { useFromName } from "@/components/NameField";
 import { useDictation } from "@/components/useDictation";
 import { MicIcon, StopIcon } from "@/components/Icons";
@@ -53,6 +54,7 @@ export default function WriteIt() {
         <p>Write it down, or tap the mic and talk. It types for&nbsp;you.</p>
       </div>
       <IdeaPrompt />
+      <CalmNote />
 
       <div className="stage">
         <label htmlFor="story" className="visually-hidden">Your message for Mary</label>

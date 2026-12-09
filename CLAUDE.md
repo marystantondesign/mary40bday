@@ -35,3 +35,5 @@ A tiny mobile-first website where friends and family submit a story, memory, or 
 
 - Plain CSS in `app/globals.css` (CSS variables at the top). No CSS framework.
 - Shared UI in `components/`.
+- Link preview image is `app/opengraph-image.png`; icons are `app/icon.svg` and `app/apple-icon.png`.
+- Thank-you screen plays shape confetti once and offers the next idea. The calming note (`components/CalmNote.tsx`) shows only until the first story is sent on that phone. The home story count comes from `/api/count` (files in the Dropbox folder, cached 5 minutes) and hides when there are none.

@@ -13,6 +13,7 @@ import { useSend } from "@/components/useSend";
 import SendError from "@/components/SendError";
 import Honeypot from "@/components/Honeypot";
 import IdeaPrompt from "@/components/IdeaPrompt";
+import CalmNote from "@/components/CalmNote";
 import NameField, { useFromName } from "@/components/NameField";
 import { useRecorder } from "@/components/useRecorder";
 import { useDictation } from "@/components/useDictation";
@@ -72,6 +73,7 @@ export default function SayIt() {
         <p>Talk to me like I&rsquo;m right there with you. The longer the&nbsp;better.</p>
       </div>
       <IdeaPrompt />
+      <CalmNote />
 
       <div className={`stage center-stage${showIdeas ? " compact" : ""}`}>
         {phase === "ready" && (

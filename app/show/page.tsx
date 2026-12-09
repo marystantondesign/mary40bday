@@ -11,6 +11,7 @@ import { useLeaveWarning } from "@/components/useLeaveWarning";
 import SendError from "@/components/SendError";
 import Honeypot from "@/components/Honeypot";
 import IdeaPrompt from "@/components/IdeaPrompt";
+import CalmNote from "@/components/CalmNote";
 import NameField, { useFromName } from "@/components/NameField";
 
 function friendlySize(bytes: number) {
@@ -71,6 +72,7 @@ export default function ShowIt() {
         <p>Film yourself talking to me, or pick a video you already&nbsp;have.</p>
       </div>
       <IdeaPrompt />
+      <CalmNote />
 
       <input ref={cameraRef} type="file" accept="video/*" capture="user" className="visually-hidden" tabIndex={-1} onChange={onPick} />
       <input ref={libraryRef} type="file" accept="video/*" className="visually-hidden" tabIndex={-1} onChange={onPick} />

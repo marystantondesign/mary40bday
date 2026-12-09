@@ -5,6 +5,7 @@ import { useState } from "react";
 import { CheckIcon, CloseIcon, MicIcon, PencilIcon, RefreshIcon, SparkIcon, VideoIcon } from "@/components/Icons";
 import { IDEAS } from "@/components/Ideas";
 import { Mark, Ticker } from "@/components/Shapes";
+import StoryCount from "@/components/StoryCount";
 
 const WAYS = [
   { href: "/say", title: "Record a voice memo", sub: "Just talk to me.", Icon: MicIcon, cls: "way-say" },
@@ -23,7 +24,10 @@ export default function Home() {
     <main className="page home">
       <div className="home-top">
         <Mark />
-        <span className="home-eyebrow">Mary turns 40</span>
+        <div className="home-title">
+          <span className="home-eyebrow">Mary turns 40</span>
+          <StoryCount />
+        </div>
         <Mark />
       </div>
       <Ticker />

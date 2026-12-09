@@ -11,8 +11,17 @@ const display = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://mary40bday.vercel.app"),
   title: "Tell me a story",
   description: "Share a story for Mary's 40th birthday.",
+  openGraph: {
+    title: "Tell me a story",
+    description: "Share a story for Mary's 40th birthday.",
+    siteName: "Mary turns 40",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
+  appleWebApp: { title: "Tell Mary a story" },
 };
 
 export const viewport: Viewport = {

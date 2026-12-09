@@ -108,3 +108,28 @@ export async function saveStream(fileName: string, stream: ReadableStream<Uint8A
     await content("files/upload_session/finish", { cursor: { session_id: sessionId, offset }, commit: commitFor(path) }, last);
   }
 }
+
+async function rpc(endpoint: string, body: unknown): Promise<unknown> {
+  const token = await accessToken();
+  const res = await fetch(`https://api.dropboxapi.com/2/${endpoint}`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) throw new Error(`Dropbox ${endpoint} failed (${res.status}): ${await res.text()}`);
+  return res.json();
+}
+
+type ListResult = { entries: { ".tag": string }[]; cursor: string; has_more: boolean };
+
+/** How many files are in the stories folder. */
+export async function countStories(): Promise<number> {
+  const folder = (process.env.DROPBOX_FOLDER || "").replace(/^\/+|\/+$/g, "");
+  let page = (await rpc("files/list_folder", { path: folder ? `/${folder}` : "", limit: 2000 })) as ListResult;
+  let count = page.entries.filter((e) => e[".tag"] === "file").length;
+  while (page.has_more) {
+    page = (await rpc("files/list_folder/continue", { cursor: page.cursor })) as ListResult;
+    count += page.entries.filter((e) => e[".tag"] === "file").length;
+  }
+  return count;
+}

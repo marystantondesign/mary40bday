@@ -77,10 +77,15 @@ export function useDictation(onFinal: (phrase: string) => void, opts: { quiet?: 
         setProblem(e.error);
         return;
       }
+      if (e.error === "no-speech" || e.error === "aborted") return;
+      wantRef.current = false;
+      setListening(false);
       if (e.error === "not-allowed" || e.error === "service-not-allowed") {
-        wantRef.current = false;
-        setListening(false);
-        setProblem("Your phone did not allow the microphone. You can tap the microphone on your keyboard instead.");
+        setProblem(
+          "Your phone did not allow the microphone. To fix it, open Settings, then Safari, then Microphone, and choose Allow. Or tap the microphone on your keyboard instead.",
+        );
+      } else {
+        setProblem("Talking to type stopped working. You can tap the microphone on your keyboard instead.");
       }
     };
     rec.onend = () => {

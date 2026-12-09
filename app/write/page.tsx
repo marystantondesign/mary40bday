@@ -75,7 +75,15 @@ export default function WriteIt() {
           {dictation.listening ? <StopIcon size={20} /> : <MicIcon size={22} />}
           {dictation.listening ? "Listening. Tap to stop" : "Tap to talk instead"}
         </button>
-        {dictation.problem && <p className="dictation-problem" role="status">{dictation.problem}</p>}
+        {dictation.problem ? (
+          <p className="dictation-problem" role="status">{dictation.problem}</p>
+        ) : (
+          !dictation.listening && (
+            <p className="stage-hint small talk-hint">
+              If your phone asks to use the microphone, tap&nbsp;Allow. You can also tap the microphone on your&nbsp;keyboard.
+            </p>
+          )
+        )}
       </div>
 
       <div className="actions hide-when-drawer">

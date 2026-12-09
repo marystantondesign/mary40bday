@@ -1,35 +1,58 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { IDEAS, nextIdea, useIdeaOrder } from "./Ideas";
-import { CloseIcon, RefreshIcon } from "./Icons";
+import { IdeaCard, IdeaReopen } from "./IdeaCard";
 
+/**
+ * The idea card on the sharing screens. A chosen idea lives in the address (?idea=N),
+ * so it survives a reload and goes to the thank-you screen.
+ */
 function Prompt() {
   const router = useRouter();
-  const { order } = useIdeaOrder();
   const path = usePathname();
-  const n = Number(useSearchParams().get("idea") ?? NaN);
-  const idea = Number.isInteger(n) ? IDEAS[n] : undefined;
-  if (!idea) return null;
-  const go = (q: string) => router.replace(q ? `${path}?${q}` : path, { scroll: false });
+  const param = useSearchParams().get("idea");
+  const n = param === null ? NaN : Number(param);
+  const fromUrl = Number.isInteger(n) && IDEAS[n] ? n : null;
+
+  const { order, ready } = useIdeaOrder();
+  const [browsing, setBrowsing] = useState<number | null>(null);
+  const [hidden, setHidden] = useState(false);
+
+  const chosen = fromUrl !== null;
+  const idea = fromUrl ?? browsing ?? order[0];
+  const setUrl = (i: number | null) => router.replace(i === null ? path : `${path}?idea=${i}`, { scroll: false });
+
+  if (hidden) return <IdeaReopen onClick={() => setHidden(false)} />;
 
   return (
-    <section className="idea-card chosen idea-prompt" aria-labelledby="idea-prompt-label">
-      <button type="button" className="idea-close" aria-label="Remove this idea" onClick={() => go("")}>
-        <CloseIcon size={20} />
-      </button>
-      <p id="idea-prompt-label" className="idea-card-label">Your idea</p>
-      <p className="idea-card-text" aria-live="polite">{idea}</p>
-      <button type="button" className="idea-next" onClick={() => go(`idea=${nextIdea(order, n)}`)}>
-        <RefreshIcon size={19} />
-        Show Next
-      </button>
-    </section>
+    <IdeaCard
+      className="idea-prompt"
+      label="Need a starting point?"
+      idea={idea}
+      chosen={chosen}
+      ready={chosen || ready}
+      onNext={() => {
+        const next = nextIdea(order, idea);
+        if (chosen) setUrl(next);
+        else setBrowsing(next);
+      }}
+      onToggle={() => {
+        if (chosen) {
+          setBrowsing(idea);
+          setUrl(null);
+        } else setUrl(idea);
+      }}
+      onHide={() => {
+        setHidden(true);
+        setBrowsing(null);
+        if (chosen) setUrl(null);
+      }}
+    />
   );
 }
 
-/** The idea they chose, carried onto the sharing screen. They can cycle to the next one or remove it. */
 export default function IdeaPrompt() {
   return (
     <Suspense fallback={null}>

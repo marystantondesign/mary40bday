@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { MicIcon, PencilIcon, RefreshIcon, VideoIcon } from "./Icons";
+import { MicIcon, PencilIcon, VideoIcon } from "./Icons";
+import { IdeaCard, IdeaReopen } from "./IdeaCard";
 import { IDEAS, useIdeaOrder } from "./Ideas";
 import { Mark } from "./Shapes";
 import Confetti from "./Confetti";
@@ -24,7 +25,11 @@ export default function ThankYou({ done: _done }: { done: "say" | "show" | "writ
   });
   const list = order.filter((i) => i !== used);
   const [pos, setPos] = useState(0);
+  const [chosen, setChosen] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const idea = list[pos % list.length];
+  // Only an idea they chose travels with them.
+  const link = (href: string) => (chosen && !hidden ? `${href}?idea=${idea}` : href);
 
   useEffect(markShared, []);
 
@@ -39,20 +44,31 @@ export default function ThankYou({ done: _done }: { done: "say" | "show" | "writ
         </p>
       </div>
 
-      <section className="idea-card thanks-idea" aria-labelledby="another-label">
-        <p id="another-label" className="idea-card-label">Got another one?</p>
-        <p className="idea-card-text" aria-live="polite">{IDEAS[idea]}</p>
-        <button type="button" className="idea-next" onClick={() => setPos((n) => n + 1)}>
-          <RefreshIcon size={16} />
-          Show Next
-        </button>
-      </section>
+      {hidden ? (
+        <IdeaReopen onClick={() => setHidden(false)} />
+      ) : (
+        <IdeaCard
+          className="thanks-idea"
+          label="Got another one?"
+          idea={idea}
+          chosen={chosen}
+          onNext={() => {
+            setPos((n) => n + 1);
+            setChosen(false);
+          }}
+          onToggle={() => setChosen((c) => !c)}
+          onHide={() => {
+            setHidden(true);
+            setChosen(false);
+          }}
+        />
+      )}
 
-      <p className="thanks-share-label">Share it as a</p>
+      <p className="thanks-share-label">{chosen && !hidden ? "Share it as a" : "Share another story"}</p>
       <div className="thanks-ways">
         {WAYS.map(({ href, label, Icon, cls }) => (
           // A full page load, so the screen starts fresh even when it is the same way they just used.
-          <a key={href} href={`${href}?idea=${idea}`} className={`thanks-way ${cls}`}>
+          <a key={href} href={link(href)} className={`thanks-way ${cls}`}>
             <Icon size={24} />
             {label}
           </a>

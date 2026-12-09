@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { CheckIcon, CloseIcon, MicIcon, PencilIcon, RefreshIcon, SparkIcon, VideoIcon } from "@/components/Icons";
-import { IDEAS, useIdeaOrder } from "@/components/Ideas";
+import { MicIcon, PencilIcon, VideoIcon } from "@/components/Icons";
+import { useIdeaOrder } from "@/components/Ideas";
+import { IdeaCard, IdeaReopen } from "@/components/IdeaCard";
 import { Mark, Ticker } from "@/components/Shapes";
 import StoryCount from "@/components/StoryCount";
 
@@ -49,53 +50,23 @@ export default function Home() {
       </blockquote>
 
       {hidden ? (
-        <button type="button" className="idea-reopen" onClick={() => setHidden(false)}>
-          <SparkIcon />
-          Need a starting point?
-        </button>
+        <IdeaReopen onClick={() => setHidden(false)} />
       ) : (
-        <section className={chosen ? "idea-card chosen" : "idea-card"} aria-labelledby="idea-label">
-          <button
-            type="button"
-            className="idea-close"
-            aria-label="Hide this idea"
-            onClick={() => {
-              setHidden(true);
-              setChosen(false);
-            }}
-          >
-            <CloseIcon size={20} />
-          </button>
-          <p id="idea-label" className="idea-card-label">
-            {chosen ? "Your idea" : "Need a starting point?"}
-          </p>
-          <p className="idea-card-text" aria-live="polite" style={ready ? undefined : { visibility: "hidden" }}>
-            {IDEAS[idea]}
-          </p>
-          <div className="idea-actions">
-            <button
-              type="button"
-              className="idea-action"
-              onClick={() => {
-                setPos((n) => n + 1);
-                setChosen(false);
-              }}
-            >
-              <RefreshIcon size={20} />
-              <span>Show Next</span>
-            </button>
-            <button
-              type="button"
-              className={chosen ? "idea-action on" : "idea-action"}
-              aria-pressed={chosen}
-              onClick={() => setChosen((c) => !c)}
-            >
-              <CheckIcon size={20} />
-              <span>{chosen ? "Chosen" : "Use this"}</span>
-            </button>
-          </div>
-          {chosen && <p className="idea-card-next-step">Now pick how you want to share&nbsp;it.</p>}
-        </section>
+        <IdeaCard
+          label="Need a starting point?"
+          idea={idea}
+          chosen={chosen}
+          ready={ready}
+          onNext={() => {
+            setPos((n) => n + 1);
+            setChosen(false);
+          }}
+          onToggle={() => setChosen((c) => !c)}
+          onHide={() => {
+            setHidden(true);
+            setChosen(false);
+          }}
+        />
       )}
 
       <nav className="home-ways" aria-labelledby="ways-label">

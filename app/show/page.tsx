@@ -1,11 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import FlowTop from "@/components/FlowTop";
 import ThankYou from "@/components/ThankYou";
 import ProgressBar from "@/components/ProgressBar";
 import { LibraryIcon, VideoIcon } from "@/components/Icons";
-import { IdeasButton, IdeasDrawer } from "@/components/Ideas";
 import { useSend } from "@/components/useSend";
 import { useLeaveWarning } from "@/components/useLeaveWarning";
 import SendError from "@/components/SendError";
@@ -27,8 +26,6 @@ export default function ShowIt() {
   const libraryRef = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [url, setUrl] = useState<string | null>(null);
-  const [ideasOpen, setIdeasOpen] = useState(false);
-  const closeIdeas = useCallback(() => setIdeasOpen(false), []);
   const { status, progress, error, send, retry } = useSend();
   const from = useFromName();
   useLeaveWarning(!!file && status !== "sent");
@@ -44,7 +41,6 @@ export default function ShowIt() {
     const f = e.target.files?.[0];
     if (f) {
       setFile(f);
-      setIdeasOpen(false);
     }
     e.target.value = "";
   }
@@ -62,10 +58,8 @@ export default function ShowIt() {
     );
   }
 
-  const showIdeas = ideasOpen && !file;
-
   return (
-    <main className={showIdeas ? "page has-drawer" : "page"}>
+    <main className="page">
       <FlowTop />
       <div className="flow-head">
         <h1>Film a video</h1>
@@ -95,10 +89,7 @@ export default function ShowIt() {
               </span>
             </button>
           </div>
-          <p className="stage-hint hide-when-drawer">Find a quiet spot so I can hear you. Talk as long as you&nbsp;like.</p>
-          <div className="ideas-row">
-            <IdeasButton open={ideasOpen} onToggle={() => setIdeasOpen((o) => !o)} />
-          </div>
+          <p className="stage-hint hide-when-drawer">Find a quiet spot so I can hear you.<br />Talk as long as you&nbsp;like.</p>
         </div>
       ) : (
         <div className="stage">
@@ -135,7 +126,6 @@ export default function ShowIt() {
         </div>
       )}
       <Honeypot />
-      <IdeasDrawer open={showIdeas} onClose={closeIdeas} variant="docked" />
     </main>
   );
 }

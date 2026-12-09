@@ -8,7 +8,6 @@ import AudioPlayer, { formatTime } from "@/components/AudioPlayer";
 import ProgressBar from "@/components/ProgressBar";
 import RecorderHelp from "@/components/RecorderHelp";
 import { MicIcon, StopIcon } from "@/components/Icons";
-import { IdeasButton, IdeasDrawer } from "@/components/Ideas";
 import { useSend } from "@/components/useSend";
 import SendError from "@/components/SendError";
 import Honeypot from "@/components/Honeypot";
@@ -20,8 +19,6 @@ import { useDictation } from "@/components/useDictation";
 
 export default function SayIt() {
   const rec = useRecorder();
-  const [ideasOpen, setIdeasOpen] = useState(false);
-  const closeIdeas = useCallback(() => setIdeasOpen(false), []);
   const { status, progress, error, send, retry } = useSend();
   const from = useFromName();
 
@@ -42,7 +39,6 @@ export default function SayIt() {
   function stopRecording() {
     dictation.stop();
     rec.stop();
-    setIdeasOpen(false);
   }
 
   function startOver() {
@@ -62,11 +58,10 @@ export default function SayIt() {
     );
   }
 
-  const showIdeas = ideasOpen && phase !== "done";
   const transcript = words.join(" ");
 
   return (
-    <main className={showIdeas ? "page has-drawer" : "page"}>
+    <main className="page">
       <FlowTop />
       <div className="flow-head">
         <h1>Voice memo</h1>
@@ -75,7 +70,7 @@ export default function SayIt() {
       <IdeaPrompt />
       <CalmNote />
 
-      <div className={`stage center-stage${showIdeas ? " compact" : ""}`}>
+      <div className="stage center-stage">
         {phase === "ready" && (
           <>
             <button type="button" className="big-round" onClick={startRecording} aria-label="Start recording">
@@ -90,7 +85,6 @@ export default function SayIt() {
                 <p className="stage-hint small">If your phone asks to use the microphone, tap&nbsp;Allow.</p>
               </>
             )}
-            <IdeasButton open={ideasOpen} onToggle={() => setIdeasOpen((o) => !o)} />
           </>
         )}
 
@@ -117,7 +111,6 @@ export default function SayIt() {
                 )}
               </div>
             )}
-            <IdeasButton open={ideasOpen} onToggle={() => setIdeasOpen((o) => !o)} />
           </>
         )}
 
@@ -156,7 +149,6 @@ export default function SayIt() {
       )}
 
       <Honeypot />
-      <IdeasDrawer open={showIdeas} onClose={closeIdeas} variant="docked" />
     </main>
   );
 }

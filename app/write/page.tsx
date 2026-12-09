@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import FlowTop from "@/components/FlowTop";
 import ThankYou from "@/components/ThankYou";
 import ProgressBar from "@/components/ProgressBar";
-import { IdeasButton, IdeasDrawer } from "@/components/Ideas";
 import { useSend } from "@/components/useSend";
 import { useLeaveWarning } from "@/components/useLeaveWarning";
 import SendError from "@/components/SendError";
@@ -21,8 +20,6 @@ function join(a: string, b: string) {
 
 export default function WriteIt() {
   const [text, setText] = useState("");
-  const [ideasOpen, setIdeasOpen] = useState(false);
-  const closeIdeas = useCallback(() => setIdeasOpen(false), []);
   const { status, progress, error, send, retry } = useSend();
   const from = useFromName();
   useLeaveWarning(!!text.trim() && status !== "sent");
@@ -47,7 +44,7 @@ export default function WriteIt() {
   }
 
   return (
-    <main className={ideasOpen ? "page has-drawer" : "page"}>
+    <main className="page">
       <FlowTop />
       <div className="flow-head">
         <h1>Type it out</h1>
@@ -79,9 +76,6 @@ export default function WriteIt() {
           {dictation.listening ? "Listening. Tap to stop" : "Tap to talk instead"}
         </button>
         {dictation.problem && <p className="dictation-problem" role="status">{dictation.problem}</p>}
-        <div className="ideas-row">
-          <IdeasButton open={ideasOpen} onToggle={() => setIdeasOpen((o) => !o)} />
-        </div>
       </div>
 
       <div className="actions hide-when-drawer">
@@ -108,7 +102,6 @@ export default function WriteIt() {
       </div>
 
       <Honeypot />
-      <IdeasDrawer open={ideasOpen} onClose={closeIdeas} variant="docked" />
     </main>
   );
 }

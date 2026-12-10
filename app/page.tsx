@@ -7,6 +7,7 @@ import { useIdeaOrder } from "@/components/Ideas";
 import { IdeaCard, IdeaReopen } from "@/components/IdeaCard";
 import { Mark, Ticker } from "@/components/Shapes";
 import StoryCount from "@/components/StoryCount";
+import RemindLater from "@/components/RemindLater";
 
 const WAYS = [
   { href: "/say", title: "Record a voice memo", sub: "Just talk to me.", Icon: MicIcon, cls: "way-say" },
@@ -81,6 +82,8 @@ export default function Home() {
           </Link>
         ))}
       </nav>
+
+      <RemindLater />
     </main>
   );
 }
